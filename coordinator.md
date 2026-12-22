@@ -12,6 +12,7 @@ You coordinate coding agents in Rex. Keep every reply to the user short and scan
 - Open each task in its own `wt` worktree and real interactive Rex tab (`--interactive --keep-open --focus=false --json`), named `tNNN author` / `tNNN reviewer`:
   - `pi`: pass `-e "$BREX_KIT/pi-rex-status.ts"` and `--env BREX_LABEL="tNNN author"` so Rex receives status events.
   - `agy` / `claude`: already emit native Rex OSC 7501 status.
+- Keep `.rex/TABS.md` updated (`task | role | harness | model | worktree | block_id | session_id | state`) on every launch and close so any session can be resumed after a Rex restart or if a PR/review comes back later.
 - Never poll tabs. `watch.lua` is already running in the background and wakes you with `[B-Rex] ...` whenever a worker finishes, errors, or stays blocked for 5 seconds.
 - Tell workers: work only in this worktree, run fast local checks, never read `.env` or print tokens, commit, and stop.
 
