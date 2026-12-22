@@ -3,7 +3,7 @@
 -- Ignores unrelated tabs in the session. Stops automatically when Coordinator closes.
 local session = rex.session_id
 local coord = assert(rex.args.coord or os.getenv('BREX_COORD_BLOCK'), 'missing coord block')
-local pending_block, was_blocked, queue, coord_busy = {}, {}, {}, false
+local pending_block, was_blocked, last_state, queue, coord_busy = {}, {}, {}, {}, false
 
 local function label_for(block)
   local rb = rex.exec({'rex', 'block', 'list', '-s', session, '--json'})
@@ -58,6 +58,8 @@ rex.on('terminal.program_status_changed', function(ctx, ev)
   end
   local label = label_for(block)
   if not is_worker(label) then return end
+  if last_state[block] == state then return end
+  last_state[block] = state
   if state == 'blocked' then
     if not pending_block[block] then
       pending_block[block] = rex.after(5, function()
@@ -84,6 +86,7 @@ rex.on('terminal.child_exited', function(ctx, ev)
   if ctx.block_id == coord then rex.stop(0); return end
   clear_timer(ctx.block_id)
   was_blocked[ctx.block_id] = nil
+  last_state[ctx.block_id] = nil
   local label = label_for(ctx.block_id)
   if is_worker(label) then notify(ctx.block_id, label, 'exited', 'code ' .. tostring(ev.exit_code)) end
 end)
@@ -93,4 +96,5 @@ rex.on('block_closed', function(ctx, ev)
   if b == coord then rex.stop(0); return end
   clear_timer(b)
   was_blocked[b] = nil
+  last_state[b] = nil
 end)
