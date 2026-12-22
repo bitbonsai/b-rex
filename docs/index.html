@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B-Rex · Code review across Rex tabs</title>
+  <meta name="description" content="Run coding agents in parallel across Rex tabs. Send feedback back to the same author, repeat the review and test each merge before updating main.">
+  <meta name="theme-color" content="#fff9e9">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="rexswarm-logo.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root { --ink:#191916; --paper:#fff9e9; --yellow:#fcc904; --blue:#76d2fa; --mono:ui-monospace,Menlo,monospace }
+    * { box-sizing:border-box }
+    body { margin:auto; padding:0 clamp(20px,5vw,70px); max-width:1200px; background:var(--paper); color:var(--ink); font:18px/1.5 system-ui,sans-serif }
+    header,footer,nav,.actions { display:flex; align-items:center; justify-content:space-between; gap:1.2rem; flex-wrap:wrap }
+    header,footer { padding:24px 0; font: bold .85rem var(--mono) }
+    header { border-bottom:2px solid }
+    a { color:inherit; text-underline-offset:.2em }
+    a:hover { text-decoration-thickness:3px }
+    a:focus-visible { outline:4px solid #0064ac; outline-offset:5px }
+    .brand { display:flex; align-items:center; gap:14px; flex-wrap:wrap }
+    .rex-link { display:inline-flex; align-items:center; gap:8px; text-decoration:none }
+    .rex-link img { display:block; border-radius:5px }
+    .stamp { text-transform:uppercase; letter-spacing:.1em; display:flex; align-items:center; gap:10px }
+    .stamp::before { content:''; width:12px; height:12px; background:var(--yellow); border:2px solid; border-radius:50% }
+    .hero { text-align:center; padding:clamp(22px,4vw,48px) 0 70px }
+    .hero img { display:block; width:clamp(150px,19vw,230px); height:auto; margin:0 auto -8px; transform:rotate(-6deg) }
+    h1,h2 { text-wrap:balance; margin:0; line-height:1; letter-spacing:-.065em; font-weight:900 }
+    h1 { font-size:clamp(3.2rem,11vw,8.5rem) }
+    h2 { font-size:clamp(2rem,4vw,3.8rem) }
+    .hero p { margin:24px auto 28px; max-width:620px; font-size:clamp(1.15rem,2.1vw,1.5rem); text-wrap:balance; letter-spacing:-.02em }
+    .actions { justify-content:center; font-weight:700 }
+    .button { padding:13px 22px; background:var(--yellow); border:2px solid; border-radius:10px; box-shadow:4px 4px var(--ink); text-decoration:none }
+    .button:hover { background:var(--blue) }
+    .spread { display:grid; grid-template-columns:1fr 1.15fr; align-items:center; gap:clamp(30px,7vw,90px); padding:clamp(30px,5vw,62px) 0; border-top:2px solid }
+    .spread p { max-width:46ch; margin-bottom:0 }
+    figure { margin:0; border:2px solid; border-radius:16px; background:#fffef9; box-shadow:6px 6px var(--ink); overflow:hidden }
+    figcaption { background:var(--blue); border-bottom:2px solid; padding:14px 20px; font:bold .85rem var(--mono) }
+    ol { list-style:none; padding:0 20px; font-size:1rem }
+    li { padding:12px 0; display:grid; grid-template-columns:6.5em 1fr; gap:10px }
+    li+li { border-top:1px dashed #bbb4a7 }
+    b,code { font-family:var(--mono); font-size:.9em }
+    mark { background:var(--yellow); padding:0 3px }
+    pre { border-radius:14px; padding:24px; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--ink); color:#fff9e9; font-size:clamp(.85rem,1.4vw,1rem); line-height:2 }
+    pre span { color:var(--blue) }
+    footer { border-top:2px solid; line-height:1.6 }
+    @media(max-width:780px) { .spread { grid-template-columns:1fr } header,footer { font-size:.75rem } nav { gap:14px } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a class="rex-link" href="https://www.superlogical.com/rex"><span>Built for</span><img src="rex.png" width="22" height="22" alt="Rex"></a>
+      <span class="stamp">Proof of concept</span>
+    </div>
+    <nav aria-label="Main"><a href="#demo">Demo</a><a href="https://github.com/bitbonsai/b-rex#readme">Docs</a><a href="https://github.com/bitbonsai/b-rex">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="rexswarm-logo.svg" width="230" height="230" alt="A yellow T. rex with bee wings and stripes">
+      <h1>B-Rex</h1>
+      <p>Run coding agents in parallel across Rex tabs. When a reviewer finds a bug, B-Rex sends it back to the author and brings the fix to the same reviewer.</p>
+      <div class="actions"><a class="button" href="#demo">Try the demo ↓</a><a href="https://github.com/bitbonsai/b-rex#run-your-own-plan">Run your own plan ↗</a></div>
+    </section>
+    <section class="spread">
+      <div>
+        <h2>Who needs the next turn?</h2>
+        <p>You approve the plan and the model for each role. A Lua listener follows <a href="https://www.superlogical.com/rex/docs/build/program-status">Rex status events</a> and sends each handoff to the right tab.</p>
+        <p>After three unsuccessful rounds, B-Rex reports a native Rex <code>blocked</code> status for that task and keeps unrelated work moving.</p>
+      </div>
+      <figure>
+        <figcaption>t009 / example review</figcaption>
+        <ol>
+          <li><b>Author</b><span>Commits the first change.</span></li>
+          <li><b>Reviewer</b><span>Spots a bug and requests a fix.</span></li>
+          <li><b>Author</b><span>Gets the feedback in the <mark>original tab</mark>.</span></li>
+          <li><b>Reviewer</b><span>Checks the fix and approves.</span></li>
+          <li><b>Swarm</b><span>Tests the merge in a separate worktree before updating <code>main</code>.</span></li>
+        </ol>
+      </figure>
+    </section>
+    <section class="spread" id="demo">
+      <div>
+        <h2>Quick start.</h2>
+        <p>Install <a href="https://www.superlogical.com/rex/docs/installation">Rex</a>, <a href="https://worktrunk.dev">Worktrunk</a> (<code>wt</code>), Python 3 and Git. The demo runs scripted workers in real Rex tabs with no API key required.</p>
+        <p>For live coding tasks, add Pi, <code>agy</code>, or Claude Code with at least two model families.</p>
+      </div>
+      <pre><code>git clone https://github.com/bitbonsai/b-rex.git ~/b-rex
+export PATH="$HOME/b-rex:$PATH"
+cd /path/to/your-repo
+b-rex
+
+<span># Opens 🦖 B-Rex Coordinator at the top of your Rex session</span></code></pre>
+    </section>
+  </main>
+  <footer><a href="https://mauriciowolff.com/blog/rex2/">The iPad experiment behind B-Rex ↗</a><a href="https://github.com/bitbonsai/b-rex#test-results">What we tested ↗</a><span><a href="https://www.superlogical.com/rex">Rex</a> icon by Superlogical</span></footer>
+</body>
+</html>
