@@ -1,8 +1,9 @@
--- Session-wide Rex watcher: wakes the Coordinator when any worker tab finishes,
--- stays blocked for 5s, errors, or exits. Stops automatically when Coordinator closes.
+-- Session-wide Rex watcher: wakes the Coordinator when any worker tab (tNNN ...)
+-- finishes, stays blocked for 5s, resumes after being blocked, errors, or exits.
+-- Ignores unrelated tabs in the session. Stops automatically when Coordinator closes.
 local session = rex.session_id
 local coord = assert(rex.args.coord or os.getenv('BREX_COORD_BLOCK'), 'missing coord block')
-local pending_block, queue, coord_busy = {}, {}, false
+local pending_block, was_blocked, queue, coord_busy = {}, {}, {}, false
 
 local function label_for(block)
   local rb = rex.exec({'rex', 'block', 'list', '-s', session, '--json'})
@@ -22,7 +23,11 @@ local function label_for(block)
       end
     end
   end
-  return block
+  return ''
+end
+
+local function is_worker(label)
+  return label ~= '' and label:match('^t%d+') ~= nil
 end
 
 local function flush()
@@ -32,8 +37,8 @@ local function flush()
   rex.exec({'rex', 'send', '-s', session, '--submit', '-b', coord, '[B-Rex] ' .. msg})
 end
 
-local function notify(block, state, msg)
-  local line = label_for(block) .. ' (' .. block .. '): ' .. state
+local function notify(block, label, state, msg)
+  local line = label .. ' (' .. block .. '): ' .. state
   if msg and msg ~= '' then line = line .. ' — ' .. msg end
   print(line); io.stdout:flush()
   queue[#queue + 1] = line
@@ -51,27 +56,41 @@ rex.on('terminal.program_status_changed', function(ctx, ev)
     if not coord_busy then flush() end
     return
   end
+  local label = label_for(block)
+  if not is_worker(label) then return end
   if state == 'blocked' then
     if not pending_block[block] then
       pending_block[block] = rex.after(5, function()
         pending_block[block] = nil
-        notify(block, 'blocked', msg)
+        was_blocked[block] = true
+        notify(block, label, 'blocked', msg)
       end)
     end
     return
   end
   clear_timer(block)
-  if state == 'done' or state == 'error' then notify(block, state, msg) end
+  if state == 'working' and was_blocked[block] then
+    was_blocked[block] = nil
+    notify(block, label, 'resumed', msg)
+    return
+  end
+  if state == 'done' or state == 'error' then
+    was_blocked[block] = nil
+    notify(block, label, state, msg)
+  end
 end)
 
 rex.on('terminal.child_exited', function(ctx, ev)
   if ctx.block_id == coord then rex.stop(0); return end
   clear_timer(ctx.block_id)
-  notify(ctx.block_id, 'exited', 'code ' .. tostring(ev.exit_code))
+  was_blocked[ctx.block_id] = nil
+  local label = label_for(ctx.block_id)
+  if is_worker(label) then notify(ctx.block_id, label, 'exited', 'code ' .. tostring(ev.exit_code)) end
 end)
 
 rex.on('block_closed', function(ctx, ev)
   local b = (ev and ev.block_id) or ctx.block_id
   if b == coord then rex.stop(0); return end
   clear_timer(b)
+  was_blocked[b] = nil
 end)
