@@ -3,20 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>B-Rex · Event-driven coding agents in Rex</title>
-  <meta name="description" content="One Coordinator, real interactive Rex tabs, and a tiny Lua watcher. Four files, zero polling.">
-  <meta name="theme-color" content="#d8eeff">
+  <title>B-Rex · Coding agent swarm for Rex</title>
+  <meta name="description" content="Run a swarm of coding agents in Superlogical Rex. One Coordinator tab, parallel interactive tabs, and a small Lua watcher.">
+  <meta name="theme-color" content="#cde8ff">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="rexswarm-logo.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
     :root {
       --ink: #14171f;
-      --muted: #525b6c;
-      --surface: rgba(255, 255, 255, 0.78);
+      --muted: #4b5563;
+      --surface: rgba(255, 255, 255, 0.8);
       --border: rgba(20, 23, 31, 0.09);
-      --shadow: 0 12px 34px rgba(20, 32, 58, 0.08), 0 1px 2px rgba(20, 32, 58, 0.05);
-      --accent: #1c64f2;
+      --shadow: 0 10px 30px rgba(20, 32, 58, 0.08), 0 1px 2px rgba(20, 32, 58, 0.05);
       --mono: ui-monospace, "SF Mono", Menlo, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
     }
@@ -31,15 +30,14 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Full-viewport pixel garden hero */
     .garden-hero {
       position: relative;
-      min-height: 100svh;
+      height: 100svh;
+      min-height: 540px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       overflow: hidden;
-      background: linear-gradient(180deg, #b9e2ff 0%, #dcf1ff 46%, #f4f9ec 78%, #d7efc5 100%);
+      background: linear-gradient(180deg, #b9e2ff 0%, #dcf1ff 48%, #f4f9ec 78%, #d7efc5 100%);
       padding: max(18px, env(safe-area-inset-top)) clamp(16px, 4vw, 40px) max(24px, env(safe-area-inset-bottom));
       user-select: none;
       -webkit-user-select: none;
@@ -54,17 +52,16 @@
       pointer-events: none;
     }
 
-    /* Animated B-Rex mascot */
     .bee-wrap {
       position: absolute;
       top: 0;
       left: 0;
-      width: clamp(92px, 14vw, 132px);
-      height: clamp(92px, 14vw, 132px);
+      width: clamp(88px, 13vw, 126px);
+      height: clamp(88px, 13vw, 126px);
       pointer-events: none;
       will-change: transform;
       z-index: 3;
-      filter: drop-shadow(0 14px 16px rgba(25, 48, 28, 0.18));
+      filter: drop-shadow(0 12px 14px rgba(25, 48, 28, 0.16));
     }
     .bee-wrap img {
       width: 100%;
@@ -74,14 +71,13 @@
     }
     @keyframes bob {
       from { transform: translateY(-4px) rotate(-2deg); }
-      to   { transform: translateY(4px) rotate(2.5deg); }
+      to   { transform: translateY(4px) rotate(2deg); }
     }
 
-    /* Floating glass header */
     header {
       position: relative;
       z-index: 5;
-      max-width: 980px;
+      max-width: 920px;
       width: 100%;
       margin: 0 auto;
       display: flex;
@@ -113,43 +109,22 @@
     nav {
       display: flex;
       align-items: center;
-      gap: clamp(12px, 2.5vw, 22px);
+      gap: clamp(14px, 2.5vw, 24px);
       color: var(--muted);
     }
     nav a:hover, .built-for:hover { color: var(--ink); }
 
-    /* Hero copy */
     .hero-copy {
       position: relative;
       z-index: 4;
-      max-width: 680px;
-      margin: clamp(32px, 8vh, 88px) auto auto;
+      max-width: 620px;
+      margin: clamp(44px, 11vh, 110px) auto auto;
       text-align: center;
       padding: 0 8px;
     }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--border);
-      font: 500 0.8rem var(--mono);
-      color: #364152;
-      margin-bottom: 18px;
-    }
-    .pill::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
-    }
     h1 {
       margin: 0;
-      font-size: clamp(3.1rem, 9vw, 5.8rem);
+      font-size: clamp(3.2rem, 9vw, 5.6rem);
       font-weight: 800;
       letter-spacing: -0.045em;
       line-height: 0.98;
@@ -157,11 +132,15 @@
     }
     .lead {
       margin: 18px auto 28px;
-      max-width: 520px;
-      font-size: clamp(1.06rem, 2.2vw, 1.32rem);
-      line-height: 1.48;
-      color: #2f3a4d;
+      max-width: 500px;
+      font-size: clamp(1.06rem, 2.2vw, 1.3rem);
+      line-height: 1.5;
+      color: #2c374b;
       text-wrap: balance;
+    }
+    .lead a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .cta-row {
       display: flex;
@@ -173,100 +152,60 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       padding: 12px 22px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 0.96rem;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      transition: transform 0.16s ease, background 0.16s ease;
     }
     .btn-primary {
       background: #14171f;
       color: #fff;
-      box-shadow: 0 10px 24px rgba(16, 22, 34, 0.2);
+      box-shadow: 0 10px 24px rgba(16, 22, 34, 0.18);
     }
     .btn-primary:hover { transform: translateY(-1px); background: #232a38; }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.82);
       color: var(--ink);
       border: 1px solid var(--border);
       box-shadow: 0 6px 18px rgba(20, 32, 58, 0.06);
     }
     .btn-ghost:hover { transform: translateY(-1px); background: #fff; }
 
-    .garden-hint {
-      position: relative;
-      z-index: 4;
-      text-align: center;
-      font: 500 0.78rem var(--mono);
-      color: rgba(25, 52, 30, 0.72);
-      padding-bottom: 4px;
-    }
-
-    /* Clean Superlogical-inspired content sections */
     .content {
-      max-width: 980px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: clamp(56px, 8vw, 96px) clamp(18px, 4vw, 32px) 64px;
+      padding: clamp(56px, 8vw, 88px) clamp(18px, 4vw, 32px) 64px;
     }
-    .section-head {
-      max-width: 560px;
-      margin-bottom: 32px;
-    }
-    .eyebrow {
-      font: 600 0.78rem var(--mono);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
+    .block { margin-bottom: clamp(56px, 8vw, 84px); }
+    .block:last-child { margin-bottom: 0; }
     h2 {
       margin: 0 0 10px;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-size: clamp(1.7rem, 3.8vw, 2.3rem);
       font-weight: 750;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
     }
-    .section-head p { margin: 0; color: var(--muted); }
+    .sub {
+      margin: 0 0 24px;
+      max-width: 58ch;
+      color: var(--muted);
+    }
+    .sub a { text-decoration: underline; text-underline-offset: 3px; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: clamp(56px, 8vw, 88px);
-    }
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 24px;
-      box-shadow: 0 4px 18px rgba(20, 32, 58, 0.04);
-    }
-    .card code {
-      display: inline-block;
-      font: 600 0.86rem var(--mono);
-      padding: 3px 9px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #0f172a;
-      margin-bottom: 10px;
-    }
-    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; line-height: 1.55; }
-
-    /* Terminal card */
     .term {
       background: #11151d;
       color: #e6edf8;
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14);
     }
     .term-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 11px 16px;
       background: rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font: 500 0.78rem var(--mono);
@@ -283,18 +222,40 @@
       font: 500 0.75rem var(--mono);
       cursor: pointer;
     }
-    .copy-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
     pre {
       margin: 0;
-      padding: 20px 22px 24px;
+      padding: 20px 22px;
       overflow-x: auto;
       font: 0.9rem/1.85 var(--mono);
     }
-    pre .dim { color: #7c8da6; }
     pre .hi { color: #7dd3fc; }
 
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(20, 32, 58, 0.04);
+    }
+    .card code {
+      display: inline-block;
+      font: 600 0.85rem var(--mono);
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+
     footer {
-      max-width: 980px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 24px clamp(18px, 4vw, 32px) 44px;
       border-top: 1px solid var(--border);
@@ -330,58 +291,26 @@
         <img src="rex.png" width="22" height="22" alt="Rex">
       </a>
       <nav aria-label="Main">
+        <a href="#start">Quick start</a>
         <a href="#how">How it works</a>
-        <a href="#start">Install</a>
         <a href="https://github.com/bitbonsai/b-rex">GitHub ↗</a>
       </nav>
     </header>
 
     <div class="hero-copy">
-      <div class="pill">4 files · 0 polling · real interactive tabs</div>
       <h1>B-Rex</h1>
-      <p class="lead">One Coordinator tab, parallel coding and review tabs in Rex, and a tiny Lua watcher that wakes it when a worker finishes.</p>
+      <p class="lead">Run a swarm of coding agents in <a href="https://www.superlogical.com/rex">Superlogical Rex</a>. One Coordinator tab hands out tasks, opens review tabs, and merges tested work.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#start">Get started</a>
+        <a class="btn btn-primary" href="#start">Quick start</a>
         <a class="btn btn-ghost" href="https://github.com/bitbonsai/b-rex">GitHub ↗</a>
       </div>
     </div>
-
-    <div class="garden-hint">tap anywhere in the garden to call B-Rex</div>
   </section>
 
   <main class="content">
-    <section id="how">
-      <div class="section-head">
-        <div class="eyebrow">How it works</div>
-        <h2>Keep the Coordinator in charge. Let Lua wait.</h2>
-        <p>Every author and reviewer runs in a normal interactive <code>pi</code>, <code>agy</code>, or <code>claude</code> tab so you can watch live or jump in anytime.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <code>b-rex</code>
-          <p>One command opens <strong>🦖 B-Rex Coordinator</strong> at the top of your Rex session and starts the background watcher.</p>
-        </article>
-        <article class="card">
-          <code>watch.lua</code>
-          <p>Listens to Rex status events (OSC 7501) across worker tabs. Wakes the Coordinator on finish, error, or 5s block, and exits when the Coordinator closes.</p>
-        </article>
-        <article class="card">
-          <code>pi-rex-status.ts</code>
-          <p>A 13-line Pi extension that reports <code>working</code> and <code>done</code> to Rex. <code>agy</code> and Claude Code report status natively.</p>
-        </article>
-        <article class="card">
-          <code>coordinator.md</code>
-          <p>Concise rules for inspecting your repo, filtering review nits, merging verified work, tracking sessions in <code>.rex/TABS.md</code>, and handing over at 50% context.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="start">
-      <div class="section-head">
-        <div class="eyebrow">Quick start</div>
-        <h2>Up and running in 30 seconds.</h2>
-        <p>Requires <a href="https://www.superlogical.com/rex/docs/installation" style="text-decoration:underline;text-underline-offset:3px">Rex</a>, <a href="https://worktrunk.dev" style="text-decoration:underline;text-underline-offset:3px">Worktrunk</a> (<code>wt</code>), Git, and Pi, <code>agy</code>, or Claude Code.</p>
-      </div>
+    <section class="block" id="start">
+      <h2>Quick start</h2>
+      <p class="sub">Install <a href="https://www.superlogical.com/rex/docs/installation">Rex</a>, <a href="https://worktrunk.dev">Worktrunk</a> (<code>wt</code>), Git, and Pi, <code>agy</code>, or Claude Code. Run <code>b-rex</code> inside a Rex tab at your repo root:</p>
       <div class="term">
         <div class="term-bar">
           <div class="dots"><span></span><span></span><span></span></div>
@@ -391,15 +320,36 @@
         <pre><code id="snippet"><span class="hi">git clone</span> https://github.com/bitbonsai/b-rex.git ~/b-rex
 <span class="hi">export</span> PATH="$HOME/b-rex:$PATH"
 <span class="hi">cd</span> /path/to/your-repo
-<span class="hi">b-rex</span>
+<span class="hi">b-rex</span></code></pre>
+      </div>
+    </section>
 
-<span class="dim"># Opens 🦖 B-Rex Coordinator at the top of your Rex session</span></code></pre>
+    <section class="block" id="how">
+      <h2>How it works</h2>
+      <p class="sub">The Coordinator opens a Git worktree and an interactive <code>pi</code>, <code>agy</code>, or <code>claude</code> tab for each task. When an author finishes, a background Lua watcher wakes the Coordinator to open a reviewer tab, route real bugs back to the open author tab, and merge once tests pass.</p>
+      <div class="grid">
+        <article class="card">
+          <code>b-rex</code>
+          <p>Opens the Coordinator tab at the top of your Rex session and starts the background watcher.</p>
+        </article>
+        <article class="card">
+          <code>watch.lua</code>
+          <p>Watches worker tabs via Rex status events (OSC 7501). Wakes the Coordinator when a tab finishes, errors, or stays blocked for 5 seconds, and exits when the Coordinator closes.</p>
+        </article>
+        <article class="card">
+          <code>pi-rex-status.ts</code>
+          <p>A 13-line Pi extension that reports <code>working</code> and <code>done</code> to Rex. <code>agy</code> and Claude Code report status natively.</p>
+        </article>
+        <article class="card">
+          <code>coordinator.md</code>
+          <p>Rules for inspecting your repo, filtering review nits, merging tested changes, logging sessions in <code>.rex/TABS.md</code>, and handing over at 50% context.</p>
+        </article>
       </div>
     </section>
   </main>
 
   <footer>
-    <a href="https://mauriciowolff.com/blog/rex2/">Read the story behind B-Rex ↗</a>
+    <a href="https://mauriciowolff.com/blog/rex2/">Read the blog post ↗</a>
     <a href="https://github.com/bitbonsai/b-rex">github.com/bitbonsai/b-rex ↗</a>
     <span><a href="https://www.superlogical.com/rex">Rex</a> icon by Superlogical</span>
   </footer>
@@ -409,12 +359,15 @@
       const hero = document.getElementById("top");
       const canvas = document.getElementById("garden");
       const ctx = canvas.getContext("2d");
+      const bg = document.createElement("canvas");
+      const bgCtx = bg.getContext("2d");
       const bee = document.getElementById("bee");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      const P = 4; // pixel block size
+      const P = 4;
       let W = 0, H = 0, cols = 0, rows = 0;
-      let clouds = [], flowers = [], sparkles = [];
+      let clouds = [], flowers = [];
+      let visible = true, rafId = 0;
 
       const PALETTE = [
         ["#ff7ab6", "#ffd166"],
@@ -424,35 +377,6 @@
         ["#ffffff", "#fcc904"],
       ];
 
-      function initScene() {
-        W = hero.clientWidth;
-        H = hero.clientHeight;
-        cols = Math.ceil(W / P);
-        rows = Math.ceil(H / P);
-        canvas.width = cols;
-        canvas.height = rows;
-
-        clouds = Array.from({ length: 5 }, (_, i) => ({
-          x: (cols / 5) * i + Math.random() * 20,
-          y: 10 + Math.floor(Math.random() * Math.max(12, rows * 0.28)),
-          w: 16 + Math.floor(Math.random() * 14),
-          s: 0.025 + Math.random() * 0.025,
-        }));
-
-        const count = Math.max(14, Math.floor(cols / 11));
-        flowers = Array.from({ length: count }, (_, i) => {
-          const x = Math.floor(((i + 0.5) / count) * cols + (Math.random() - 0.5) * 6);
-          const groundY = hillY(x, 0);
-          return {
-            x,
-            y: groundY + 2 + Math.floor(Math.random() * Math.max(4, rows - groundY - 6)),
-            h: 4 + Math.floor(Math.random() * 5),
-            color: PALETTE[i % PALETTE.length],
-            phase: Math.random() * Math.PI * 2,
-          };
-        });
-      }
-
       function hillY(x, layer) {
         const base = rows * (layer === 0 ? 0.77 : 0.85);
         const amp = layer === 0 ? rows * 0.055 : rows * 0.04;
@@ -461,76 +385,87 @@
         return Math.floor(base + Math.sin(x * freq + shift) * amp + Math.cos(x * freq * 0.5) * amp * 0.4);
       }
 
-      function px(x, y, c, w = 1, h = 1) {
-        ctx.fillStyle = c;
-        ctx.fillRect(Math.floor(x), Math.floor(y), w, h);
+      function px(c, x, y, color, w = 1, h = 1) {
+        c.fillStyle = color;
+        c.fillRect(Math.floor(x), Math.floor(y), w, h);
       }
 
-      function drawCloud(c) {
-        const x = Math.floor(c.x), y = Math.floor(c.y), w = c.w;
-        px(x + 2, y, "rgba(255,255,255,0.86)", w - 4, 3);
-        px(x, y + 2, "rgba(255,255,255,0.92)", w, 4);
-        px(x + 4, y - 2, "rgba(255,255,255,0.8)", Math.floor(w * 0.45), 3);
+      function buildScene() {
+        W = hero.clientWidth;
+        H = hero.clientHeight;
+        cols = Math.ceil(W / P);
+        rows = Math.ceil(H / P);
+        canvas.width = bg.width = cols;
+        canvas.height = bg.height = rows;
+
+        // Pre-render static sun + hills once
+        bgCtx.clearRect(0, 0, cols, rows);
+        const sx = cols - 22, sy = 16;
+        px(bgCtx, sx - 4, sy - 4, "rgba(254, 240, 138, 0.35)", 14, 14);
+        px(bgCtx, sx - 2, sy - 2, "#fde047", 10, 10);
+        px(bgCtx, sx, sy, "#fef9c3", 6, 6);
+
+        for (let x = 0; x < cols; x++) {
+          const y0 = hillY(x, 0);
+          px(bgCtx, x, y0, "#8bd47e", 1, rows - y0);
+          px(bgCtx, x, y0, "#a7e396", 1, 2);
+        }
+        for (let x = 0; x < cols; x++) {
+          const y1 = hillY(x, 1);
+          px(bgCtx, x, y1, "#65b961", 1, rows - y1);
+          px(bgCtx, x, y1, "#7dce74", 1, 2);
+          if (x % 7 === 0) px(bgCtx, x, y1 - 1, "#7dce74", 1, 2);
+        }
+
+        clouds = Array.from({ length: 5 }, (_, i) => ({
+          x: (cols / 5) * i + Math.random() * 20,
+          y: 10 + Math.floor(Math.random() * Math.max(12, rows * 0.28)),
+          w: 16 + Math.floor(Math.random() * 14),
+          s: 0.022 + Math.random() * 0.02,
+        }));
+
+        const count = Math.max(14, Math.floor(cols / 11));
+        flowers = Array.from({ length: count }, (_, i) => {
+          const x = Math.floor(((i + 0.5) / count) * cols + (Math.random() - 0.5) * 6);
+          const gy = hillY(x, 0);
+          return {
+            x,
+            y: gy + 2 + Math.floor(Math.random() * Math.max(4, rows - gy - 6)),
+            h: 4 + Math.floor(Math.random() * 5),
+            color: PALETTE[i % PALETTE.length],
+            phase: Math.random() * Math.PI * 2,
+          };
+        });
       }
 
       function drawGarden(t) {
         ctx.clearRect(0, 0, cols, rows);
+        ctx.drawImage(bg, 0, 0);
 
-        // Sun (top right)
-        const sx = cols - 22, sy = 16;
-        px(sx - 4, sy - 4, "rgba(254, 240, 138, 0.35)", 14, 14);
-        px(sx - 2, sy - 2, "#fde047", 10, 10);
-        px(sx, sy, "#fef9c3", 6, 6);
-
-        // Clouds
         for (const c of clouds) {
-          drawCloud(c);
+          const x = Math.floor(c.x), y = Math.floor(c.y), w = c.w;
+          px(ctx, x + 2, y, "rgba(255,255,255,0.86)", w - 4, 3);
+          px(ctx, x, y + 2, "rgba(255,255,255,0.92)", w, 4);
+          px(ctx, x + 4, y - 2, "rgba(255,255,255,0.8)", Math.floor(w * 0.45), 3);
           if (!reduced) {
             c.x += c.s;
-            if (c.x > cols + 6) c.x = -c.w - 4;
+            if (c.x > cols + 6) c.x = -w - 4;
           }
         }
 
-        // Back hill
-        for (let x = 0; x < cols; x++) {
-          const y = hillY(x, 0);
-          px(x, y, "#8bd47e", 1, rows - y);
-          px(x, y, "#a7e396", 1, 2);
-        }
-
-        // Front hill
-        for (let x = 0; x < cols; x++) {
-          const y = hillY(x, 1);
-          px(x, y, "#65b961", 1, rows - y);
-          px(x, y, "#7dce74", 1, 2);
-          if (x % 7 === 0) px(x, y - 1, "#7dce74", 1, 2);
-        }
-
-        // Swaying pixel flowers
         for (const f of flowers) {
           const sway = reduced ? 0 : Math.round(Math.sin(t * 0.002 + f.phase));
           const topY = f.y - f.h;
-          px(f.x, topY + 2, "#3c8d40", 1, f.h - 1);
-          px(f.x + sway - 1, topY, f.color[0], 3, 3);
-          px(f.x + sway, topY - 1, f.color[0], 1, 5);
-          px(f.x + sway - 2, topY + 1, f.color[0], 5, 1);
-          px(f.x + sway, topY + 1, f.color[1], 1, 1);
-        }
-
-        // Golden pollen sparkles behind B-Rex
-        for (let i = sparkles.length - 1; i >= 0; i--) {
-          const s = sparkles[i];
-          s.life -= 0.025;
-          s.y -= 0.08;
-          if (s.life <= 0) { sparkles.splice(i, 1); continue; }
-          ctx.fillStyle = `rgba(252, 201, 4, ${s.life.toFixed(2)})`;
-          ctx.fillRect(Math.floor(s.x), Math.floor(s.y), 2, 2);
+          px(ctx, f.x, topY + 2, "#3c8d40", 1, f.h - 1);
+          px(ctx, f.x + sway - 1, topY, f.color[0], 3, 3);
+          px(ctx, f.x + sway, topY - 1, f.color[0], 1, 5);
+          px(ctx, f.x + sway - 2, topY + 1, f.color[0], 5, 1);
+          px(ctx, f.x + sway, topY + 1, f.color[1], 1, 1);
         }
       }
 
-      // Smooth B-Rex flight physics (roams garden + swoops to taps/clicks)
-      let bx = 0.25, by = 0.62, vx = 0, vy = 0, facing = 1;
-      let target = null, targetUntil = 0, lastSpark = 0;
+      let bx = 0, by = 0, vx = 0, vy = 0, facing = 1;
+      let target = null, targetUntil = 0;
 
       hero.addEventListener("pointerdown", (e) => {
         if (e.target.closest("a, button")) return;
@@ -539,10 +474,11 @@
           x: Math.min(0.92, Math.max(0.08, (e.clientX - rect.left) / rect.width)),
           y: Math.min(0.84, Math.max(0.18, (e.clientY - rect.top) / rect.height)),
         };
-        targetUntil = performance.now() + 3600;
+        targetUntil = performance.now() + 3400;
       });
 
       function tick(t) {
+        if (!visible) { rafId = 0; return; }
         drawGarden(t);
 
         const bw = bee.offsetWidth || 110;
@@ -552,50 +488,44 @@
           ty = target.y * H;
         } else {
           target = null;
-          // Gentle figure-8 flight path over the pixel garden
           tx = W * (0.5 + 0.34 * Math.sin(t * 0.00055));
-          ty = H * (0.64 + 0.11 * Math.sin(t * 0.0011));
+          ty = H * (0.66 + 0.1 * Math.sin(t * 0.0011));
         }
 
         if (reduced) {
           bx = W * 0.78; by = H * 0.68; facing = -1;
         } else {
-          const curX = bx <= 1 ? bx * W : bx;
-          const curY = by <= 1 ? by * H : by;
-          const dx = tx - curX;
-          const dy = ty - curY;
-          vx = vx * 0.9 + dx * 0.0045;
-          vy = vy * 0.9 + dy * 0.0045;
-          bx = curX + vx;
-          by = curY + vy;
+          vx = vx * 0.9 + (tx - bx) * 0.0045;
+          vy = vy * 0.9 + (ty - by) * 0.0045;
+          bx += vx;
+          by += vy;
           if (Math.abs(vx) > 0.25) facing = vx >= 0 ? 1 : -1;
-
-          if (t - lastSpark > 95) {
-            lastSpark = t;
-            sparkles.push({
-              x: (bx - facing * bw * 0.32) / P,
-              y: (by + bw * 0.05) / P,
-              life: 0.9,
-            });
-          }
         }
 
         bee.style.transform = `translate3d(${(bx - bw / 2).toFixed(1)}px, ${(by - bw / 2).toFixed(1)}px, 0) scaleX(${facing})`;
-        if (!reduced) requestAnimationFrame(tick);
+        if (!reduced) rafId = requestAnimationFrame(tick);
       }
 
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !rafId && !reduced) rafId = requestAnimationFrame(tick);
+      }, { threshold: 0.01 }).observe(hero);
+
+      // Only rebuild on width change (ignores iOS Safari scroll bar resize)
+      window.addEventListener("resize", () => {
+        if (Math.abs(hero.clientWidth - W) >= 2) buildScene();
+      });
+
       document.getElementById("copy").addEventListener("click", async (e) => {
-        const text = document.getElementById("snippet").innerText.split("\n").slice(0, 4).join("\n");
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(document.getElementById("snippet").innerText.trim());
         e.target.textContent = "Copied";
         setTimeout(() => { e.target.textContent = "Copy"; }, 1400);
       });
 
-      window.addEventListener("resize", initScene);
-      initScene();
+      buildScene();
       bx = W * 0.22;
-      by = H * 0.64;
-      requestAnimationFrame(tick);
+      by = H * 0.66;
+      rafId = requestAnimationFrame(tick);
     })();
   </script>
 </body>
