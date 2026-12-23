@@ -381,7 +381,7 @@
       <div class="workflow">
         <ol class="steps">
           <li><div><strong>Plan with the Lead.</strong> Describe what you want built. The Lead inspects your repo, breaks the work into tasks, and waits for your go-ahead.</div></li>
-          <li><div><strong>Run in parallel.</strong> It opens a Git worktree and an interactive child tab (<code>↳ t001</code>, <code>↳ t002</code>) for as many ready tasks as can run at once.</div></li>
+          <li><div><strong>Run in parallel.</strong> It opens a Git worktree and an interactive child tab (<code>↪&#xFE0E; t001</code>, <code>↪&#xFE0E; t002</code>) for as many ready tasks as can run at once.</div></li>
           <li><div><strong>Review and fix.</strong> When a tab finishes, a Lua watcher wakes the Lead to open a review tab with another model and send real bugs back to the open author tab.</div></li>
           <li><div><strong>Talk to any tab anytime.</strong> Every tab is a normal <code>pi</code>, <code>agy</code>, <code>claude</code>, or <code>codex</code> pane. Steer through the Lead or jump straight into any worker tab.</div></li>
         </ol>
@@ -394,7 +394,7 @@
         </article>
         <article class="card">
           <code>watch.lua</code>
-          <p>Watches <code>↳ tNNN</code> tabs via Rex status events (OSC 7501). Wakes the Lead on finish, error, or 5s block, and exits when the Lead closes.</p>
+          <p>Watches <code>↪&#xFE0E; tNNN</code> tabs via Rex status events (OSC 7501). Wakes the Lead on finish, error, or 5s block, and exits when the Lead closes.</p>
         </article>
         <article class="card">
           <code>pi-rex-status.ts</code>
