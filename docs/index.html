@@ -362,7 +362,7 @@
   <main class="content">
     <section class="block" id="start">
       <h2>Quick start</h2>
-      <p class="sub">Install <a href="https://www.superlogical.com/rex/docs/installation">Rex</a>, <a href="https://worktrunk.dev">Worktrunk</a> (<code>wt</code>), Git, and Pi, <code>agy</code>, or Claude Code. Run <code>b-rex</code> inside a Rex tab at your repo root:</p>
+      <p class="sub">Install <a href="https://www.superlogical.com/rex/docs/installation">Rex</a>, <a href="https://worktrunk.dev">Worktrunk</a> (<code>wt</code>), Git, and Pi, <code>agy</code>, Claude Code, or Codex. Run <code>b-rex</code> inside a Rex tab at your repo root:</p>
       <div class="term">
         <div class="term-bar">
           <div class="dots"><span></span><span></span><span></span></div>
@@ -383,7 +383,7 @@
           <li><div><strong>Plan with the Lead.</strong> Describe what you want built. The Lead inspects your repo, breaks the work into tasks, and waits for your go-ahead.</div></li>
           <li><div><strong>Run in parallel.</strong> It opens a Git worktree and an interactive child tab (<code>↪ t001</code>, <code>↪ t002</code>) for as many ready tasks as can run at once.</div></li>
           <li><div><strong>Review and fix.</strong> When a tab finishes, a Lua watcher wakes the Lead to open a review tab with another model and send real bugs back to the open author tab.</div></li>
-          <li><div><strong>Talk to any tab anytime.</strong> Every tab is a normal <code>pi</code>, <code>agy</code>, or <code>claude</code> pane. Steer through the Lead or jump straight into any worker tab.</div></li>
+          <li><div><strong>Talk to any tab anytime.</strong> Every tab is a normal <code>pi</code>, <code>agy</code>, <code>claude</code>, or <code>codex</code> pane. Steer through the Lead or jump straight into any worker tab.</div></li>
         </ol>
         <img class="sidebar-shot" src="sidebar-mock.svg" width="360" height="288" alt="Rex sidebar showing B-Rex Lead on top with nested child tabs t001 author, t001 reviewer, t002 author, and t003 author.">
       </div>
@@ -398,7 +398,7 @@
         </article>
         <article class="card">
           <code>pi-rex-status.ts</code>
-          <p>A 13-line Pi extension that reports <code>working</code> and <code>done</code> to Rex. <code>agy</code> and Claude Code report status natively.</p>
+          <p>A 13-line Pi extension that reports <code>working</code> and <code>done</code> to Rex. <code>agy</code>, Claude Code, and Codex report status natively.</p>
         </article>
         <article class="card">
           <code>lead.md</code>
