@@ -284,7 +284,7 @@
     .steps code { font: 600 0.85em var(--mono); background: #eef2f7; padding: 1px 6px; border-radius: 6px; color: var(--ink); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
     .card {
@@ -362,17 +362,14 @@
   <main class="content">
     <section class="block" id="start">
       <h2>Quick start</h2>
-      <p class="sub">Install <a href="https://www.superlogical.com/rex/docs/installation">Rex</a>, <a href="https://worktrunk.dev">Worktrunk</a> (<code>wt</code>), Git, and Pi, <code>agy</code>, Claude Code, or Codex. Run <code>b-rex</code> inside a Rex tab at your repo root:</p>
+      <p class="sub">Install <a href="https://www.superlogical.com/rex/docs/installation">Rex</a>, <a href="https://worktrunk.dev">Worktrunk</a> (<code>wt</code>), Git, and Pi, <code>agy</code>, Claude Code, or Codex. Add the skill once, then tell your agent <code>start b-rex</code> inside any Rex tab at your repo root:</p>
       <div class="term">
         <div class="term-bar">
           <div class="dots"><span></span><span></span><span></span></div>
           <span>terminal</span>
           <button class="copy-btn" id="copy">Copy</button>
         </div>
-        <pre><code id="snippet"><span class="hi">git clone</span> https://github.com/bitbonsai/b-rex.git ~/b-rex
-<span class="hi">ln -sf</span> ~/b-rex/b-rex ~/.local/bin/b-rex
-<span class="hi">cd</span> /path/to/your-repo
-<span class="hi">b-rex</span></code></pre>
+        <pre><code id="snippet"><span class="hi">npx skills add</span> bitbonsai/b-rex</code></pre>
       </div>
     </section>
 
@@ -389,20 +386,16 @@
       </div>
       <div class="grid">
         <article class="card">
-          <code>b-rex</code>
-          <p>Opens the <strong>🦖 B-Rex Lead</strong> tab at the top of your Rex session and starts the background watcher.</p>
+          <code>SKILL.md</code>
+          <p>Pins the current tab as <strong>🦖 B-Rex Lead</strong>, starts the watcher, filters review nits, tracks sessions in <code>.rex/TABS.md</code>, and hands over at 50% context.</p>
         </article>
         <article class="card">
-          <code>watch.lua</code>
+          <code>scripts/watch.lua</code>
           <p>Watches <code>↪&#xFE0E; tNNN</code> tabs via Rex status events (OSC 7501). Wakes the Lead on finish, error, or 5s block, and exits when the Lead closes.</p>
         </article>
         <article class="card">
-          <code>pi-rex-status.ts</code>
+          <code>scripts/pi-rex-status.ts</code>
           <p>A 13-line Pi extension that reports <code>working</code> and <code>done</code> to Rex. <code>agy</code>, Claude Code, and Codex report status natively.</p>
-        </article>
-        <article class="card">
-          <code>lead.md</code>
-          <p>Rules for inspecting your repo, filtering review nits, merging tested changes, tracking sessions in <code>.rex/TABS.md</code>, and handing over at 50% context.</p>
         </article>
       </div>
     </section>
