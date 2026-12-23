@@ -7,9 +7,10 @@
   <a href="#quick-start"><img alt="Status: proof of concept" src="https://img.shields.io/badge/status-proof_of_concept-b45309"></a>
   <a href="https://www.superlogical.com/rex/docs"><img alt="Tested with Rex 1.0.2-preview.3" src="https://img.shields.io/badge/Rex-1.0.2--preview.3-7155c5"></a>
   <a href="https://worktrunk.dev"><img alt="Tested with Worktrunk 0.85.1" src="https://img.shields.io/badge/Worktrunk-0.85.1-2563eb"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
 </p>
 
-An Agent Skill for running a swarm of coding agents in [Superlogical Rex](https://www.superlogical.com/rex). One **Lead** tab plans the work, spawns parallel interactive tabs, runs reviews, and merges tested changes.
+A free, MIT-licensed Agent Skill for running a swarm of coding agents in [Superlogical Rex](https://www.superlogical.com/rex). One **Lead** tab plans the work, spawns parallel interactive tabs, runs reviews, and merges tested changes.
 
 ## Quick start
 
