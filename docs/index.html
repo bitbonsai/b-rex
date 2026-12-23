@@ -543,7 +543,7 @@
         }
       }
 
-      let bx = 0, by = 0, vx = 0, vy = 0, facing = 1, lastT = 0;
+      let bx = 0, by = 0, vx = 0, vy = 0, facing = 1, lastT = 0, lastFlip = 0;
       let homeX = 0, homeY = 0, startT = 0;
       let cursor = null, cursorUntil = 0;
 
@@ -609,8 +609,10 @@
           vy = (vy + (ty - by) * stiffness * dt) * damping;
           bx += vx * dt * 60 * 0.14;
           by += vy * dt * 60 * 0.14;
-          if (vx > 6 && facing !== 1) { facing = 1; beeFlip.classList.remove("left"); }
-          else if (vx < -6 && facing !== -1) { facing = -1; beeFlip.classList.add("left"); }
+          if (t - lastFlip > 3000) {
+            if (tx - bx > 140 && facing !== 1) { facing = 1; lastFlip = t; beeFlip.classList.remove("left"); }
+            else if (tx - bx < -140 && facing !== -1) { facing = -1; lastFlip = t; beeFlip.classList.add("left"); }
+          }
         }
 
         const tilt = awake ? Math.max(-4, Math.min(4, vx * 0.04)) : 0;
