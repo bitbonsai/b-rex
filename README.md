@@ -40,4 +40,4 @@ b-rex
 
 ---
 
-[Read the blog post](https://mauriciowolff.com/blog/rex2/) · Credits: [Rex](https://www.superlogical.com/rex) and [Rex icon](https://www.superlogical.com/rex-apple-touch-icon.png) by Superlogical.
+[Read the blog post](https://mauriciowolff.com/blog/rex2/) · Credits: [Rex](https://www.superlogical.com/rex) and [Rex icon](https://www.superlogical.com/rex-apple-touch-icon.png) by Superlogical · model icons by [theSVG](https://thesvg.org).
