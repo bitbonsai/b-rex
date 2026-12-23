@@ -535,14 +535,16 @@
         cursorUntil = performance.now() + ttl;
       }
 
-      hero.addEventListener("pointermove", (e) => {
-        if (e.pointerType === "mouse") setCursor(e, 6000);
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        const rect = hero.getBoundingClientRect();
+        if (e.clientY >= rect.top && e.clientY <= rect.bottom) setCursor(e, 6000);
       });
       hero.addEventListener("pointerdown", (e) => {
         if (e.target.closest("a, button")) return;
         setCursor(e, 4500);
       });
-      hero.addEventListener("pointerleave", () => { cursor = null; });
+      document.addEventListener("pointerleave", () => { cursor = null; });
 
       function tick(t) {
         if (!visible) { rafId = 0; return; }
