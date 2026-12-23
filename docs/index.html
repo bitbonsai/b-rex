@@ -72,17 +72,17 @@
       width: 100%;
       height: 100%;
       display: block;
-      animation: bob 1.4s ease-in-out infinite alternate;
+      animation: bob 2.6s ease-in-out infinite alternate;
     }
     .bee-flip {
       width: 100%;
       height: 100%;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .bee-flip.left { transform: scaleX(-1); }
     @keyframes bob {
-      from { transform: translateY(-5px) rotate(-1.5deg); }
-      to   { transform: translateY(5px) rotate(1.5deg); }
+      from { transform: translateY(-3px); }
+      to   { transform: translateY(3px); }
     }
 
     header {
@@ -589,31 +589,31 @@
           tx = homeX;
           ty = homeY;
         } else if (cursor && t < cursorUntil) {
-          const angle = t * 0.0014;
-          const rx = 96 + Math.sin(t * 0.0011) * 16;
-          const ry = 64 + Math.cos(t * 0.0013) * 12;
+          const angle = t * 0.00045;
+          const rx = 115 + Math.sin(t * 0.00035) * 14;
+          const ry = 76 + Math.cos(t * 0.0004) * 10;
           tx = Math.min(W - bw * 0.5, Math.max(bw * 0.5, cursor.x + Math.cos(angle) * rx));
           ty = Math.min(H - bw * 0.5, Math.max(bw * 0.5, cursor.y + Math.sin(angle) * ry));
         } else {
           cursor = null;
-          tx = W * (0.5 + 0.32 * Math.sin((t - startT - 3000) * 0.00042));
-          ty = H * (0.66 + 0.09 * Math.sin((t - startT - 3000) * 0.00084));
+          tx = W * (0.5 + 0.28 * Math.sin((t - startT - 3000) * 0.0002));
+          ty = H * (0.68 + 0.07 * Math.sin((t - startT - 3000) * 0.0004));
         }
 
         if (!awake || reduced) {
           bx = homeX; by = homeY; vx = 0; vy = 0;
         } else {
-          const stiffness = 4.2;
-          const damping = Math.exp(-3.4 * dt);
+          const stiffness = 1.4;
+          const damping = Math.exp(-4.6 * dt);
           vx = (vx + (tx - bx) * stiffness * dt) * damping;
           vy = (vy + (ty - by) * stiffness * dt) * damping;
-          bx += vx * dt * 60 * 0.16;
-          by += vy * dt * 60 * 0.16;
-          if (vx > 8 && facing !== 1) { facing = 1; beeFlip.classList.remove("left"); }
-          else if (vx < -8 && facing !== -1) { facing = -1; beeFlip.classList.add("left"); }
+          bx += vx * dt * 60 * 0.14;
+          by += vy * dt * 60 * 0.14;
+          if (vx > 6 && facing !== 1) { facing = 1; beeFlip.classList.remove("left"); }
+          else if (vx < -6 && facing !== -1) { facing = -1; beeFlip.classList.add("left"); }
         }
 
-        const tilt = awake ? Math.max(-7, Math.min(7, vx * 0.06)) : 0;
+        const tilt = awake ? Math.max(-4, Math.min(4, vx * 0.04)) : 0;
         bee.style.transform = `translate3d(${(bx - bw / 2).toFixed(2)}px, ${(by - bw / 2).toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
         if (!reduced) rafId = requestAnimationFrame(tick);
       }
