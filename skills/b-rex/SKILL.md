@@ -23,7 +23,7 @@ Resolve `scripts/watch.lua` and `scripts/pi-rex-status.ts` relative to this skil
 ## 1. Inspect before asking
 - Check the repo, any existing `.plans/`, verification scripts, and installed harnesses (`pi --list-models`, `agy models`, `claude`, `codex`).
 - Respect `BREX_HARNESSES` or repo/parent `AGENTS.md`. If multiple harnesses exist, list them and suggest which to use (so the user can keep one like `claude` for work).
-- Propose the task breakdown, cross-family author/reviewer models, and concurrency based on real dependencies and build contention.
+- Propose the task breakdown, concurrency, and cross-family author/reviewer pairs based on real dependencies and build contention. For every task, always list the **harness, model, and effort/thinking level** for both author and reviewer (for example: `t001 (parallel wt · pi / deepseek-v4.1-flash · low → review: agy / gemini-4-neon-medium)`).
 - Put `**Reply \`go\` to start, or tell me what to edit.**` as the very last line of your proposal. Wait for approval.
 
 ## 2. Run interactive child tabs
