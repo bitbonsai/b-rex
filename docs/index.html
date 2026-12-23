@@ -74,12 +74,6 @@
       display: block;
       animation: bob 2.6s ease-in-out infinite alternate;
     }
-    .bee-flip {
-      width: 100%;
-      height: 100%;
-      transition: transform 0.75s ease-out;
-    }
-    .bee-flip.left { transform: scaleX(-1); }
     @keyframes bob {
       from { transform: translateY(-3px); }
       to   { transform: translateY(3px); }
@@ -355,9 +349,7 @@
   <section class="garden-hero" id="top">
     <canvas id="garden" aria-hidden="true"></canvas>
     <div class="bee-wrap" id="bee" aria-hidden="true">
-      <div class="bee-flip" id="bee-flip">
-        <img src="rexswarm-logo.svg" alt="">
-      </div>
+      <img src="rexswarm-logo.svg" alt="">
     </div>
 
     <header>
@@ -439,7 +431,6 @@
       const bg = document.createElement("canvas");
       const bgCtx = bg.getContext("2d");
       const bee = document.getElementById("bee");
-      const beeFlip = document.getElementById("bee-flip");
       const beeAnchor = document.getElementById("bee-anchor");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -543,7 +534,7 @@
         }
       }
 
-      let bx = 0, by = 0, vx = 0, vy = 0, facing = 1, lastT = 0, lastFlip = 0;
+      let bx = 0, by = 0, vx = 0, lastT = 0;
       let homeX = 0, homeY = 0, startT = 0;
       let cursor = null, cursorUntil = 0;
 
@@ -601,19 +592,15 @@
         }
 
         if (!awake || reduced) {
-          bx = homeX; by = homeY; vx = 0; vy = 0;
+          bx = homeX; by = homeY; vx = 0;
         } else {
-          // Pure exponential ease-out (zero overshoot, zero bounce)
+          // Pure exponential ease-out (zero overshoot, zero flip)
           const k = 1 - Math.exp(-1.6 * dt);
           const dx = (tx - bx) * k;
           const dy = (ty - by) * k;
           bx += dx;
           by += dy;
           vx = dx / dt;
-          if (t - lastFlip > 3000) {
-            if (tx - bx > 140 && facing !== 1) { facing = 1; lastFlip = t; beeFlip.classList.remove("left"); }
-            else if (tx - bx < -140 && facing !== -1) { facing = -1; lastFlip = t; beeFlip.classList.add("left"); }
-          }
         }
 
         const tilt = awake ? Math.max(-3.5, Math.min(3.5, vx * 0.012)) : 0;
