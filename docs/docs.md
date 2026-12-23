@@ -1,0 +1,114 @@
+# B-Rex Documentation
+
+B-Rex is a free, MIT-licensed Agent Skill for coordinating parallel coding agents inside [Superlogical Rex](https://www.superlogical.com/rex).
+
+## How to install and start
+
+### Prerequisites
+
+- [Rex](https://www.superlogical.com/rex/docs/installation) (local server + `rex` CLI)
+- [Worktrunk](https://worktrunk.dev) (`wt`)
+- Git
+- One or more agent CLIs: Pi, `agy`, Claude Code (`claude`), or Codex (`codex`)
+
+### Install the skill
+
+```sh
+npx @bitbonsai/b-rex
+```
+
+Or via the Agent Skills CLI:
+
+```sh
+npx skills add bitbonsai/b-rex
+```
+
+Both copy `skills/b-rex/` into `~/.agents/skills/b-rex`.
+
+### Start a Lead tab
+
+Open any Rex tab at the root of your repository and tell your agent:
+
+```text
+start b-rex
+```
+
+The agent renames the current tab to `🦖 <session> Lead`, pins it to index 1, starts `scripts/watch.lua` silently in the background, inspects your repo and available models, and proposes a plan with harness, model, and effort per task. Reply `go` to launch workers.
+
+## How it works
+
+### Why one Lead + one Lua watcher
+
+Polling worker tabs from an LLM wastes tokens and still leaves finished tabs sitting idle between checks. Replacing the Lead with a rigid state machine adds ceremony whenever a review or environment quirk needs judgment.
+
+B-Rex splits the two jobs:
+
+- **The Lead (LLM)** owns judgment: breaking down tasks, picking models, filtering non-blocking review nits, verifying merges, and handling unexpected failures.
+- **`watch.lua` (Lua)** owns waiting: it runs with zero LLM tokens and zero polling, waking the Lead through Rex's event bus the moment a worker finishes, errors, blocks, or resumes.
+
+### One tab per task, split panes for reviews
+
+Each task gets one Git worktree (via `wt`) and one Rex tab named `↪ tNNN`. When the author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:
+
+```sh
+rex split -s "$REX_BLOCK" -b <author_block> --split=right --label "tNNN reviewer" \
+  -c <worktree> --interactive --keep-open --focus=false --json -- <reviewer_cmd>
+```
+
+Because both panes live in one window:
+
+- Rex piles the author and reviewer icons in the sidebar (keeping the sidebar half as tall).
+- The author pane stays open with its full conversation, so review fixes usually take under a minute.
+- On iPhone, you swipe left and right between author and reviewer.
+- Once tests pass and the branch merges, a single `rex window close` closes both panes together.
+
+### Review nit-filtering
+
+Reviewers are instructed to separate real bugs (correctness, data loss, security, missed brief requirements) from minor style notes. Before sending feedback back to the author, the Lead drops non-blocking nits and forwards only real bugs. On re-review, the Lead tells the reviewer which items were intentionally skipped so they are not re-flagged. Loops cap at 3 rounds before escalating to you.
+
+## Reference
+
+### Skill layout
+
+```text
+skills/b-rex/
+  SKILL.md                     # Lead workflow rules and bootstrap commands
+  scripts/
+    watch.lua                  # Session-wide Rex Lua watcher (no subprocesses)
+    pi-rex-status.ts           # 13-line Pi OSC 7501 extension
+```
+
+### `watch.lua` internals
+
+`watch.lua` uses only native Rex Lua APIs (zero `rex.exec` subprocess calls):
+
+- **Events subscribed:** `terminal.program_status_changed`, `terminal.child_exited`, `block_closed`.
+- **Tab filtering:** calls `rex.session.view{}` to resolve each `block_id` to its window label and pane label (e.g. `↪ t001 (t001 reviewer)`). Ignores unrelated tabs whose window label does not start with `↪ tNNN`, `↳ tNNN`, or `tNNN`.
+- **5-second `blocked` debounce:** uses `rex.after(5, fn)` when a worker emits `blocked`. If you approve a quick prompt within 5 seconds, the timer cancels and the Lead is never interrupted. If it stays blocked, the Lead is notified, and a `resumed` event fires once the tab returns to `working`.
+- **Deduplication & queuing:** consecutive identical states on the same block are ignored. If the Lead tab is currently `working`, incoming worker events queue in memory and flush via `rex.block(lead):input{ parts = { { paste = ... }, { key = 'enter' } } }` the moment the Lead finishes its turn.
+- **Auto-exit:** closing the Lead tab triggers `rex.stop(0)`, so no background watcher process is left behind.
+
+### Status reporting (OSC 7501)
+
+Rex's [Program Status Protocol (OSC 7501)](https://www.superlogical.com/rex/docs/build/program-status) drives both `watch.lua` and Rex's native UI (top-right blue dot when `done`, top-right red dot when `blocked`, three dots while `working`, plus macOS and iOS notifications).
+
+- **`agy`, Claude Code, and Codex:** report OSC 7501 natively.
+- **Pi:** load `-e <skill_dir>/scripts/pi-rex-status.ts` with `--env BREX_LABEL="tNNN author"` so `agent_start` emits `working` and `agent_end` emits `done`.
+
+### Local state files (`.rex/`)
+
+Add `.rex/` to your project's `.gitignore`.
+
+| File | Purpose |
+| --- | --- |
+| `.rex/watch.log` | Timestamp-free event log written by `watch.lua`. |
+| `.rex/TABS.md` | Markdown table (`task | role | harness | model | worktree | block_id | session_id | state`) updated on every launch and close so any session can be resumed after a Rex restart or later PR feedback. |
+| `.rex/HANDOVER.md` | Written by the Lead when its context approaches 50%, before spawning a fresh Lead tab and closing itself. |
+
+### Environment variables
+
+| Variable | Effect |
+| --- | --- |
+| `BREX_HARNESSES` | Optional comma-separated allowlist (for example `pi,agy`) to restrict which CLIs the Lead proposes. Repo or parent `AGENTS.md` preferences are also respected. |
+| `BREX_LABEL` | Label emitted in OSC 7501 messages by `pi-rex-status.ts`. |
+| `BREX_SKILL_DIR` | Overrides the target directory when running `npx @bitbonsai/b-rex` (defaults to `~/.agents/skills/b-rex`). |

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Docs · B-Rex</title>
+  <meta name="description" content="Developer documentation for B-Rex: installation, Rex Lua watcher internals, split panes, OSC 7501 status reporting, and recovery files.">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="alternate" type="text/markdown" href="docs.md">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="rexswarm-logo.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root {
+      --ink: #14171f;
+      --muted: #4b5563;
+      --border: rgba(20, 23, 31, 0.09);
+      --mono: ui-monospace, "SF Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f8fafc;
+      font: 16.5px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) clamp(18px, 4vw, 32px) 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      margin-bottom: 40px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(20, 32, 58, 0.06);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+    .brand img { width: 22px; height: 22px; display: block; }
+    nav { display: flex; align-items: center; gap: 18px; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+    .md-pill {
+      font: 500 0.78rem var(--mono);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eef2f7;
+      color: var(--ink);
+    }
+    .md-pill:hover { background: rgba(252, 201, 4, 0.45); }
+
+    h1 { margin: 0 0 10px; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+    .intro { margin: 0 0 36px; color: var(--muted); font-size: 1.08rem; max-width: 60ch; }
+    h2 { margin: 44px 0 12px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 1.45rem; font-weight: 750; letter-spacing: -0.025em; }
+    h3 { margin: 24px 0 8px; font-size: 1.08rem; font-weight: 680; }
+    p, ul { margin: 0 0 14px; color: var(--muted); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--ink); font-weight: 650; }
+    p a, li a, footer a {
+      color: var(--ink);
+      padding: 1px 4px;
+      margin: 0 -4px;
+      border-radius: 5px;
+      background-image: linear-gradient(rgba(252, 201, 4, 0.52), rgba(252, 201, 4, 0.52));
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 100% 2px;
+      transition: background-size 0.22s ease-out;
+    }
+    p a:hover, li a:hover, footer a:hover { background-size: 100% 100%; }
+
+    code {
+      font: 550 0.85em var(--mono);
+      background: #eef2f7;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    pre {
+      margin: 14px 0 18px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #11151d;
+      color: #e6edf8;
+      overflow-x: auto;
+      font: 0.86rem/1.75 var(--mono);
+    }
+    pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; color: var(--ink); font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    td { color: var(--muted); }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><img src="rexswarm-logo.svg" alt=""><span>B-Rex</span></a>
+      <nav aria-label="Main">
+        <a href="./">Home</a>
+        <a href="docs.md" class="md-pill">docs.md</a>
+        <a href="llms.txt" class="md-pill">llms.txt</a>
+        <a href="https://github.com/bitbonsai/b-rex">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Documentation</h1>
+      <p class="intro">Technical guide to installing, running, and understanding B-Rex in <a href="https://www.superlogical.com/rex">Superlogical Rex</a>. Plain Markdown versions live at <a href="docs.md">docs.md</a> and <a href="llms.txt">llms.txt</a>.</p>
+
+      <h2>How to install and start</h2>
+      <p>Requires <a href="https://www.superlogical.com/rex/docs/installation">Rex</a> (local server + <code>rex</code> CLI), <a href="https://worktrunk.dev">Worktrunk</a> (<code>wt</code>), Git, and at least one agent CLI (Pi, <code>agy</code>, Claude Code, or Codex).</p>
+      <pre><code>npx @bitbonsai/b-rex
+# or
+npx skills add bitbonsai/b-rex</code></pre>
+      <p>Both install <code>skills/b-rex/</code> into <code>~/.agents/skills/b-rex</code>. Open any Rex tab at your repository root and tell your agent <code>start b-rex</code>. It renames the tab to <code>🦖 &lt;session&gt; Lead</code>, pins it to index 1, starts <code>watch.lua</code> in the background, inspects your repo and available models, and proposes a plan with harness, model, and effort per task. Reply <code>go</code> to launch workers.</p>
+
+      <h2>How it works</h2>
+      <h3>One Lead + one Lua watcher</h3>
+      <p>Polling worker tabs from an LLM wastes tokens and still leaves finished tabs idle between checks. Replacing the Lead with a rigid state machine adds ceremony whenever a review or environment quirk needs judgment.</p>
+      <p>B-Rex splits those jobs cleanly: the <strong>Lead</strong> handles planning, model selection, review nit-filtering, and merges; <code>watch.lua</code> handles waiting with zero tokens and zero polling.</p>
+
+      <h3>One tab per task, split panes for reviews</h3>
+      <p>Each task gets its own <code>wt</code> worktree and one Rex tab named <code>↪&#xFE0E; tNNN</code>. When an author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:</p>
+      <pre><code>rex split -s "$REX_BLOCK" -b &lt;author_block&gt; --split=right --label "tNNN reviewer" \
+  -c &lt;worktree&gt; --interactive --keep-open --focus=false --json -- &lt;reviewer_cmd&gt;</code></pre>
+      <ul>
+        <li>Rex piles the author and reviewer icons in the sidebar, cutting sidebar clutter in half.</li>
+        <li>The author pane stays open with its full conversation, so fixes usually take under a minute.</li>
+        <li>On iPhone, swipe left and right to switch between author and reviewer panes.</li>
+        <li>Once verified and merged, one <code>rex window close</code> closes both panes together.</li>
+      </ul>
+
+      <h3>Review nit-filtering</h3>
+      <p>Reviewers flag real bugs (correctness, data loss, security, missed requirements) separately from style notes. The Lead forwards only real bugs back to the author and tells the reviewer which nits were skipped on re-review so they are not re-flagged. Loops cap at 3 rounds before escalating to you.</p>
+
+      <h2>Reference</h2>
+      <h3>Skill layout</h3>
+      <pre><code>skills/b-rex/
+  SKILL.md                     # Lead rules, bootstrap, nit-filtering, 50% handover
+  scripts/
+    watch.lua                  # Session-wide Rex Lua watcher (no subprocesses)
+    pi-rex-status.ts           # 13-line Pi OSC 7501 extension</code></pre>
+
+      <h3><code>watch.lua</code> internals</h3>
+      <p><code>watch.lua</code> uses only native Rex Lua APIs (zero <code>rex.exec</code> subprocess calls):</p>
+      <ul>
+        <li><strong>Events:</strong> <code>terminal.program_status_changed</code>, <code>terminal.child_exited</code>, <code>block_closed</code>.</li>
+        <li><strong>Tab filtering:</strong> calls <code>rex.session.view{}</code> to resolve each <code>block_id</code> to its window and pane label (e.g. <code>↪&#xFE0E; t001 (t001 reviewer)</code>). Ignores tabs that do not match <code>↪&#xFE0E; tNNN</code>, <code>↳ tNNN</code>, or <code>tNNN</code>.</li>
+        <li><strong>5-second <code>blocked</code> debounce:</strong> uses <code>rex.after(5, fn)</code> so approving a quick prompt never interrupts the Lead. If a tab stays blocked past 5 seconds, the Lead is notified, and a <code>resumed</code> event fires once it returns to <code>working</code>.</li>
+        <li><strong>Deduplication &amp; queuing:</strong> ignores repeated identical states on the same block. While the Lead is <code>working</code>, events queue in memory and flush via <code>rex.block(lead):input{ parts = { { paste = ... }, { key = 'enter' } } }</code> when the Lead finishes its turn.</li>
+        <li><strong>Auto-exit:</strong> closing the Lead tab calls <code>rex.stop(0)</code> so no background process is left behind.</li>
+      </ul>
+
+      <h3>Status reporting (OSC 7501)</h3>
+      <p>Rex's <a href="https://www.superlogical.com/rex/docs/build/program-status">Program Status Protocol (OSC 7501)</a> drives both <code>watch.lua</code> and Rex's native UI (top-right blue dot when <code>done</code>, top-right red dot when <code>blocked</code>, three dots while <code>working</code>, plus macOS and iOS notifications). <code>agy</code>, Claude Code, and Codex report OSC 7501 natively; Pi uses <code>scripts/pi-rex-status.ts</code>.</p>
+
+      <h3>Local state files (<code>.rex/</code>)</h3>
+      <p>Add <code>.rex/</code> to your project's <code>.gitignore</code>.</p>
+      <table>
+        <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>.rex/watch.log</code></td><td>Event log written by <code>watch.lua</code>.</td></tr>
+          <tr><td><code>.rex/TABS.md</code></td><td>Table (<code>task | role | harness | model | worktree | block_id | session_id | state</code>) updated on launch and close for recovery after a Rex restart or later PR feedback.</td></tr>
+          <tr><td><code>.rex/HANDOVER.md</code></td><td>Written by the Lead at ~50% context before opening a fresh Lead tab and closing itself.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Environment variables</h3>
+      <table>
+        <thead><tr><th>Variable</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td><code>BREX_HARNESSES</code></td><td>Optional comma-separated allowlist (e.g. <code>pi,agy</code>) to restrict proposed CLIs. Repo or parent <code>AGENTS.md</code> preferences are also respected.</td></tr>
+          <tr><td><code>BREX_LABEL</code></td><td>Label emitted in OSC 7501 messages by <code>pi-rex-status.ts</code>.</td></tr>
+          <tr><td><code>BREX_SKILL_DIR</code></td><td>Overrides the install directory for <code>npx @bitbonsai/b-rex</code> (defaults to <code>~/.agents/skills/b-rex</code>).</td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer>
+      <span>Free &amp; open source (<a href="https://github.com/bitbonsai/b-rex/blob/main/LICENSE">MIT</a>)</span>
+      <a href="https://mauriciowolff.com/blog/rex2/">Blog post</a>
+      <a href="docs.md">Markdown</a>
+      <a href="llms.txt">llms.txt</a>
+    </footer>
+  </div>
+</body>
+</html>

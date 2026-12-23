@@ -17,8 +17,12 @@ A free, MIT-licensed Agent Skill for running a swarm of coding agents in [Superl
 Requires [Rex](https://www.superlogical.com/rex/docs/installation), [Worktrunk](https://worktrunk.dev) (`wt`), Git, and Pi, `agy`, Claude Code, or Codex.
 
 ```sh
+npx @bitbonsai/b-rex
+# or
 npx skills add bitbonsai/b-rex
 ```
+
+Full developer docs: [b-rex.fyi/docs.html](https://b-rex.fyi/docs.html) ([Markdown](https://b-rex.fyi/docs.md) · [llms.txt](https://b-rex.fyi/llms.txt)).
 
 Then open any Rex tab at your project root and tell your agent:
 
