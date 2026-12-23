@@ -295,7 +295,7 @@
       display: grid;
       grid-template-columns: 1.2fr 0.9fr;
       gap: clamp(24px, 4vw, 44px);
-      align-items: center;
+      align-items: start;
       margin-bottom: 32px;
     }
     .sidebar-shot {
@@ -304,6 +304,8 @@
       height: auto;
       display: block;
       margin: 0 auto;
+      position: sticky;
+      top: 32px;
       border-radius: 16px;
       box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
     }
