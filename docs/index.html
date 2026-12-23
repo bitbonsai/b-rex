@@ -231,14 +231,30 @@
     }
     pre .hi { color: #7dd3fc; }
 
+    .workflow {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: clamp(24px, 4vw, 44px);
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .sidebar-shot {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 16px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+    }
+    .gh-icon { width: 18px; height: 18px; display: block; fill: currentColor; }
     .steps {
       list-style: none;
       counter-reset: step;
-      margin: 0 0 28px;
+      margin: 0;
       padding: 0;
       display: grid;
-      gap: 12px;
-      max-width: 66ch;
+      gap: 14px;
     }
     .steps li {
       counter-increment: step;
@@ -299,9 +315,10 @@
     }
     footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr; }
-      header { padding: 9px 14px; }
+    @media (max-width: 760px) {
+      .grid, .workflow { grid-template-columns: 1fr; }
+      header { padding: 9px 14px; font-size: 0.84rem; }
+      nav { gap: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .bee-wrap img { animation: none; }
@@ -323,7 +340,7 @@
       <nav aria-label="Main">
         <a href="#start">Quick start</a>
         <a href="#how">How it works</a>
-        <a href="https://github.com/bitbonsai/b-rex">GitHub ↗</a>
+        <a href="https://github.com/bitbonsai/b-rex" aria-label="GitHub"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
       </nav>
     </header>
 
@@ -332,7 +349,7 @@
       <p class="lead">Run a swarm of coding agents in <a href="https://www.superlogical.com/rex">Superlogical Rex</a>. One Lead tab plans the work, spawns parallel tabs, runs reviews, and merges tested changes.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#start">Quick start</a>
-        <a class="btn btn-ghost" href="https://github.com/bitbonsai/b-rex">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/bitbonsai/b-rex" style="gap:8px"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
       </div>
     </div>
   </section>
@@ -356,12 +373,15 @@
 
     <section class="block" id="how">
       <h2>How it works</h2>
-      <ol class="steps">
-        <li><strong>Plan with the Lead.</strong> Describe what you want built. The Lead inspects your repo, breaks the work into tasks, and waits for your go-ahead.</li>
-        <li><strong>Run in parallel.</strong> It opens a Git worktree and an interactive child tab (<code>↪ t001</code>, <code>↪ t002</code>) for as many ready tasks as can run at once.</li>
-        <li><strong>Review and fix.</strong> When a tab finishes, a Lua watcher wakes the Lead to open a review tab with another model and send real bugs back to the open author tab.</li>
-        <li><strong>Talk to any tab anytime.</strong> Every tab is a normal <code>pi</code>, <code>agy</code>, or <code>claude</code> pane. Steer through the Lead or jump straight into any worker tab.</li>
-      </ol>
+      <div class="workflow">
+        <ol class="steps">
+          <li><strong>Plan with the Lead.</strong> Describe what you want built. The Lead inspects your repo, breaks the work into tasks, and waits for your go-ahead.</li>
+          <li><strong>Run in parallel.</strong> It opens a Git worktree and an interactive child tab (<code>↪ t001</code>, <code>↪ t002</code>) for as many ready tasks as can run at once.</li>
+          <li><strong>Review and fix.</strong> When a tab finishes, a Lua watcher wakes the Lead to open a review tab with another model and send real bugs back to the open author tab.</li>
+          <li><strong>Talk to any tab anytime.</strong> Every tab is a normal <code>pi</code>, <code>agy</code>, or <code>claude</code> pane. Steer through the Lead or jump straight into any worker tab.</li>
+        </ol>
+        <img class="sidebar-shot" src="sidebar-mock.svg" width="360" height="288" alt="Rex sidebar showing B-Rex Lead on top with nested child tabs t001 author, t001 reviewer, t002 author, and t003 author.">
+      </div>
       <div class="grid">
         <article class="card">
           <code>b-rex</code>
@@ -384,8 +404,8 @@
   </main>
 
   <footer>
-    <a href="https://mauriciowolff.com/blog/rex2/">Read the blog post ↗</a>
-    <a href="https://github.com/bitbonsai/b-rex">github.com/bitbonsai/b-rex ↗</a>
+    <a href="https://mauriciowolff.com/blog/rex2/">Blog post</a>
+    <a href="https://github.com/bitbonsai/b-rex">github.com/bitbonsai/b-rex</a>
     <span><a href="https://www.superlogical.com/rex">Rex</a> icon by Superlogical</span>
   </footer>
 
