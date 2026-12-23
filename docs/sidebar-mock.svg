@@ -12,14 +12,14 @@
   <circle cx="22" cy="22" r="5" fill="#ff5f57"/>
   <circle cx="38" cy="22" r="5" fill="#febc2e"/>
   <circle cx="54" cy="22" r="5" fill="#28c840"/>
-  <text x="340" y="26" fill="#6b7488" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="end">Rex · my-project</text>
+  <text x="340" y="26" fill="#6b7488" font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="end">Rex · MyProject</text>
   <line x1="16" y1="38" x2="344" y2="38" stroke="#252936" stroke-width="1"/>
 
   <!-- Row 1: Lead tab (single Pi pane) -->
   <rect x="14" y="48" width="332" height="38" rx="10" fill="#252b3b" stroke="#39445f" stroke-width="1"/>
   <rect x="24" y="57" width="20" height="20" rx="5" fill="#f1efe9"/>
   <text x="34" y="71" fill="#171921" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">π</text>
-  <text x="54" y="72" fill="#f4f7fc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="650">🦖<tspan dx="6">my-project Lead</tspan></text>
+  <text x="54" y="72" fill="#f4f7fc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="650">🦖<tspan dx="6">MyProject Lead</tspan></text>
 
   <!-- Row 2: t001 · auth (piled icons: Claude front + Codex behind, top-right blue done dot) -->
   <rect x="14" y="94" width="332" height="34" rx="8" fill="#1c1f29"/>
