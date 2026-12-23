@@ -19,7 +19,7 @@
   <rect x="14" y="48" width="332" height="38" rx="10" fill="#252b3b" stroke="#39445f" stroke-width="1"/>
   <rect x="24" y="57" width="20" height="20" rx="5" fill="#f1efe9"/>
   <text x="34" y="71" fill="#171921" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">π</text>
-  <text x="54" y="72" fill="#f4f7fc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="650">🦖<tspan dx="6">B-Rex Lead</tspan></text>
+  <text x="54" y="72" fill="#f4f7fc" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="650">🦖<tspan dx="6">my-project Lead</tspan></text>
 
   <!-- Row 2: t001 · auth (piled icons: Claude front + Codex behind, top-right blue done dot) -->
   <rect x="14" y="94" width="332" height="34" rx="8" fill="#1c1f29"/>

@@ -12,7 +12,8 @@ Resolve `scripts/watch.lua` and `scripts/pi-rex-status.ts` relative to this skil
 ## 0. Bootstrap this tab (once per session)
 - Confirm `$REX_BLOCK` is set. Pin this tab at the top of the Rex session as the Lead:
   ```sh
-  rex window rename -s "$REX_BLOCK" "🦖 B-Rex Lead"
+  session_name=$(rex do -s "$REX_BLOCK" -e 'return rex.session.view{}.label' | tr -d '"')
+  rex window rename -s "$REX_BLOCK" "🦖 ${session_name:-B-Rex} Lead"
   rex window move -s "$REX_BLOCK" --index 1
   mkdir -p .rex
   nohup rex do -s "$REX_BLOCK" "<skill_dir>/scripts/watch.lua" lead="$REX_BLOCK" > .rex/watch.log 2>&1 </dev/null &
