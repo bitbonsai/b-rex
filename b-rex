@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-kit=$(cd "$(dirname "$0")" && pwd)
+kit=$(cd "$(dirname "$(realpath "$0")")" && pwd)
 session=${BREX_SESSION:-${REX_BLOCK:-}}
 if [ -z "$session" ]; then echo 'Run inside Rex or set BREX_SESSION' >&2; exit 1; fi
 model=${1:-google-ai-ultra/gemini-4-neon}

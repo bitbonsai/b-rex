@@ -42,10 +42,10 @@ flowchart TD
 
 ## How to use
 
-1. **Clone B-Rex and add it to your `PATH`:**
+1. **Clone and link `b-rex`:**
    ```sh
    git clone https://github.com/bitbonsai/b-rex.git ~/b-rex
-   export PATH="$HOME/b-rex:$PATH"
+   ln -sf ~/b-rex/b-rex ~/.local/bin/b-rex
    ```
 2. **Start a Coordinator inside any Rex tab at your project root:**
    ```sh
