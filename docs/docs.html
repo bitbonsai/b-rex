@@ -172,12 +172,12 @@ npx skills add bitbonsai/b-rex</code></pre>
       <p>Reviewers flag real bugs (correctness, data loss, security, missed requirements) separately from style notes. The Lead forwards only real bugs back to the author and tells the reviewer which nits were skipped on re-review so they are not re-flagged. Loops cap at 3 rounds before escalating to you.</p>
 
       <h2>Reference</h2>
-      <h3>Skill layout</h3>
-      <pre><code>skills/b-rex/
-  SKILL.md                     # Lead rules, bootstrap, nit-filtering, 50% handover
-  scripts/
-    watch.lua                  # Session-wide Rex Lua watcher (no subprocesses)
-    pi-rex-status.ts           # 13-line Pi OSC 7501 extension</code></pre>
+      <h3>Skill layout &amp; source files</h3>
+      <ul>
+        <li><a href="https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/SKILL.md" target="_blank" rel="noopener"><code>skills/b-rex/SKILL.md</code></a>: Lead rules, bootstrap, nit-filtering, and 50% handover.</li>
+        <li><a href="https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/watch.lua" target="_blank" rel="noopener"><code>skills/b-rex/scripts/watch.lua</code></a>: Session-wide Rex Lua watcher (no subprocesses).</li>
+        <li><a href="https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/pi-rex-status.ts" target="_blank" rel="noopener"><code>skills/b-rex/scripts/pi-rex-status.ts</code></a>: 13-line Pi OSC 7501 extension.</li>
+      </ul>
 
       <h3><code>watch.lua</code> internals</h3>
       <p><code>watch.lua</code> uses only native Rex Lua APIs (zero <code>rex.exec</code> subprocess calls):</p>

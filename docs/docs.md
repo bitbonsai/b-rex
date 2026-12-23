@@ -68,15 +68,11 @@ Reviewers are instructed to separate real bugs (correctness, data loss, security
 
 ## Reference
 
-### Skill layout
+### Skill layout and source files
 
-```text
-skills/b-rex/
-  SKILL.md                     # Lead workflow rules and bootstrap commands
-  scripts/
-    watch.lua                  # Session-wide Rex Lua watcher (no subprocesses)
-    pi-rex-status.ts           # 13-line Pi OSC 7501 extension
-```
+- [`skills/b-rex/SKILL.md`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/SKILL.md): Lead workflow rules, bootstrap, nit-filtering, and 50% handover.
+- [`skills/b-rex/scripts/watch.lua`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/watch.lua): Session-wide Rex Lua watcher (no subprocesses).
+- [`skills/b-rex/scripts/pi-rex-status.ts`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/pi-rex-status.ts): 13-line Pi OSC 7501 extension.
 
 ### `watch.lua` internals
 
