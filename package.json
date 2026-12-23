@@ -1,0 +1,33 @@
+{
+  "name": "b-rex",
+  "version": "0.1.0",
+  "description": "Agent Skill for running a swarm of coding agents in Superlogical Rex",
+  "license": "MIT",
+  "author": "Mauricio Wolff <gh@bitbonsai.com>",
+  "homepage": "https://b-rex.fyi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bitbonsai/b-rex.git"
+  },
+  "keywords": [
+    "rex",
+    "superlogical",
+    "coding-agents",
+    "agent-skill",
+    "ai",
+    "swarm"
+  ],
+  "type": "module",
+  "bin": {
+    "b-rex": "bin/b-rex.mjs"
+  },
+  "files": [
+    "bin/b-rex.mjs",
+    "skills/b-rex/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
