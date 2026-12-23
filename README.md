@@ -10,7 +10,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
 </p>
 
-A free, MIT-licensed Agent Skill for running a swarm of coding agents in [Superlogical Rex](https://www.superlogical.com/rex). One **Lead** tab plans the work, spawns parallel task tabs, opens side-by-side review panes, and merges tested changes.
+A free, MIT-licensed Agent Skill for running a swarm of coding agents in [Superlogical Rex](https://www.superlogical.com/rex). Plan with one **Lead** tab while it runs tasks, reviews, and merges in interactive panes.
 
 ## Quick start
 
