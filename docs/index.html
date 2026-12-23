@@ -351,7 +351,7 @@
 
     <div class="hero-copy">
       <h1>B-Rex</h1>
-      <p class="lead">Run a swarm of coding agents in <a href="https://www.superlogical.com/rex">Superlogical Rex</a>. One Lead tab plans the work, spawns parallel tabs, runs reviews, and merges tested changes.</p>
+      <p class="lead">Run a swarm of coding agents in <a href="https://www.superlogical.com/rex">Superlogical Rex</a>. One Lead tab plans the work, spawns parallel task tabs, opens side-by-side review panes, and merges tested changes.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#start">Quick start</a>
         <a class="btn btn-ghost" href="https://github.com/bitbonsai/b-rex" style="gap:8px"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span>GitHub</span></a>
@@ -379,9 +379,9 @@
         <ol class="steps">
           <li><div><strong>Plan with the Lead.</strong> Describe what you want built. The Lead inspects your repo, breaks the work into tasks, and waits for your go-ahead.</div></li>
           <li><div><strong>Run in parallel.</strong> It opens a Git worktree and an interactive child tab (<code>↪&#xFE0E; t001</code>, <code>↪&#xFE0E; t002</code>) for as many ready tasks as can run at once.</div></li>
-          <li><div><strong>Review and fix.</strong> When a tab finishes, a Lua watcher wakes the Lead to open a review tab with another model and send real bugs back to the open author tab.</div></li>
-          <li><div><strong>Verify and merge.</strong> Once approved, the Lead merges the change, runs your tests, closes both tabs, and starts the next ready tasks.</div></li>
-          <li><div><strong>Talk to any tab anytime.</strong> Every tab is a normal <code>pi</code>, <code>agy</code>, <code>claude</code>, or <code>codex</code> pane. Steer through the Lead or jump straight into any worker tab.</div></li>
+          <li><div><strong>Review side by side.</strong> When an author finishes, a Lua watcher wakes the Lead to split a review pane right next to it with another model and send real bugs back to the open author pane.</div></li>
+          <li><div><strong>Verify and merge.</strong> Once approved, the Lead merges the change, runs your tests, closes the task tab (both panes at once), and starts the next ready tasks.</div></li>
+          <li><div><strong>Talk to any pane anytime.</strong> Every pane is a normal <code>pi</code>, <code>agy</code>, <code>claude</code>, or <code>codex</code> session. Steer through the Lead, jump into any pane, or swipe between author and reviewer on iPhone.</div></li>
         </ol>
         <img class="sidebar-shot" src="sidebar-mock.svg" width="360" height="288" alt="Rex sidebar showing B-Rex Lead on top with nested child tabs t001 author, t001 reviewer, t002 author, and t003 author.">
       </div>

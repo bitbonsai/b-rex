@@ -12,13 +12,18 @@ local function label_for(block)
     local okb, db = pcall(rex.json.decode, rb.stdout)
     local okw, dw = pcall(rex.json.decode, rw.stdout)
     if okb and okw and db and db.blocks and dw and dw.windows then
-      local wid
+      local wid, blabel
       for _, b in ipairs(db.blocks) do
-        if b.block_id == block then wid = b.window_id; break end
+        if b.block_id == block then wid = b.window_id; blabel = b.label; break end
       end
       if wid then
         for _, w in ipairs(dw.windows) do
-          if w.window_id == wid and w.label and w.label ~= '' then return w.label end
+          if w.window_id == wid and w.label and w.label ~= '' then
+            if blabel and blabel ~= '' and blabel ~= 'shell' and blabel ~= w.label then
+              return w.label .. ' (' .. blabel .. ')'
+            end
+            return w.label
+          end
         end
       end
     end

@@ -10,7 +10,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
 </p>
 
-A free, MIT-licensed Agent Skill for running a swarm of coding agents in [Superlogical Rex](https://www.superlogical.com/rex). One **Lead** tab plans the work, spawns parallel interactive tabs, runs reviews, and merges tested changes.
+A free, MIT-licensed Agent Skill for running a swarm of coding agents in [Superlogical Rex](https://www.superlogical.com/rex). One **Lead** tab plans the work, spawns parallel task tabs, opens side-by-side review panes, and merges tested changes.
 
 ## Quick start
 
@@ -32,9 +32,9 @@ start b-rex
 
 1. **Plan with the Lead.** Describe what you want built. The Lead pins itself to the top of your Rex session, inspects your repo, breaks the work into tasks, and waits for your go-ahead.
 2. **Run in parallel.** It opens a Git worktree and an interactive child tab (`↪ t001`, `↪ t002`) for as many ready tasks as can run at once.
-3. **Review and fix.** When a tab finishes, a Lua watcher wakes the Lead to open a review tab with another model and send real bugs back to the open author tab.
-4. **Verify and merge.** Once approved, the Lead merges the change, runs your tests, closes both tabs, and starts the next ready tasks.
-5. **Talk to any tab anytime.** Every tab is a normal `pi`, `agy`, `claude`, or `codex` pane. Steer through the Lead or jump straight into any worker tab.
+3. **Review side by side.** When an author finishes, a Lua watcher wakes the Lead to split a review pane right next to it with another model and send real bugs back to the open author pane.
+4. **Verify and merge.** Once approved, the Lead merges the change, runs your tests, closes the task tab (both panes at once), and starts the next ready tasks.
+5. **Talk to any pane anytime.** Every pane is a normal `pi`, `agy`, `claude`, or `codex` session. Steer through the Lead, jump into any pane, or swipe between author and reviewer on iPhone.
 
 ## What's in the skill
 
