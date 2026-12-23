@@ -72,11 +72,17 @@
       width: 100%;
       height: 100%;
       display: block;
-      animation: bob 0.55s ease-in-out infinite alternate;
+      animation: bob 1.4s ease-in-out infinite alternate;
     }
+    .bee-flip {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bee-flip.left { transform: scaleX(-1); }
     @keyframes bob {
-      from { transform: translateY(-4px) rotate(-2deg); }
-      to   { transform: translateY(4px) rotate(2deg); }
+      from { transform: translateY(-5px) rotate(-1.5deg); }
+      to   { transform: translateY(5px) rotate(1.5deg); }
     }
 
     header {
@@ -339,7 +345,9 @@
   <section class="garden-hero" id="top">
     <canvas id="garden" aria-hidden="true"></canvas>
     <div class="bee-wrap" id="bee" aria-hidden="true">
-      <img src="rexswarm-logo.svg" alt="">
+      <div class="bee-flip" id="bee-flip">
+        <img src="rexswarm-logo.svg" alt="">
+      </div>
     </div>
 
     <header>
@@ -421,6 +429,7 @@
       const bg = document.createElement("canvas");
       const bgCtx = bg.getContext("2d");
       const bee = document.getElementById("bee");
+      const beeFlip = document.getElementById("bee-flip");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const P = 4;
@@ -523,7 +532,7 @@
         }
       }
 
-      let bx = 0, by = 0, vx = 0, vy = 0, facing = 1;
+      let bx = 0, by = 0, vx = 0, vy = 0, facing = 1, lastT = 0;
       let cursor = null, cursorUntil = 0;
 
       function setCursor(e, ttl) {
@@ -547,45 +556,42 @@
       document.addEventListener("pointerleave", () => { cursor = null; });
 
       function tick(t) {
-        if (!visible) { rafId = 0; return; }
+        if (!visible) { rafId = 0; lastT = 0; return; }
+        const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0.016;
+        lastT = t;
+
         drawGarden(t);
 
         const bw = bee.offsetWidth || 110;
         let tx, ty;
         if (cursor && t < cursorUntil) {
-          // Orbit gently around the cursor/tap like a curious bee (never touching it)
-          const angle = t * 0.0024;
-          const rx = 78 + Math.sin(t * 0.0017) * 18;
-          const ry = 54 + Math.cos(t * 0.0021) * 14;
-          tx = Math.min(W - bw * 0.45, Math.max(bw * 0.45, cursor.x + Math.cos(angle) * rx));
-          ty = Math.min(H - bw * 0.45, Math.max(bw * 0.45, cursor.y + Math.sin(angle) * ry));
+          const angle = t * 0.0014;
+          const rx = 96 + Math.sin(t * 0.0011) * 16;
+          const ry = 64 + Math.cos(t * 0.0013) * 12;
+          tx = Math.min(W - bw * 0.5, Math.max(bw * 0.5, cursor.x + Math.cos(angle) * rx));
+          ty = Math.min(H - bw * 0.5, Math.max(bw * 0.5, cursor.y + Math.sin(angle) * ry));
         } else {
           cursor = null;
-          tx = W * (0.5 + 0.34 * Math.sin(t * 0.00055));
-          ty = H * (0.66 + 0.1 * Math.sin(t * 0.0011));
+          tx = W * (0.5 + 0.32 * Math.sin(t * 0.00042));
+          ty = H * (0.66 + 0.09 * Math.sin(t * 0.00084));
         }
 
         if (reduced) {
           bx = W * 0.78; by = H * 0.68; facing = -1;
         } else {
-          // Soft lagged pursuit + gentle repulsion so the bee never lands on the pointer
-          vx = vx * 0.92 + (tx - bx) * 0.0032;
-          vy = vy * 0.92 + (ty - by) * 0.0032;
-          if (cursor) {
-            const dx = bx - cursor.x, dy = by - cursor.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 0.1 && dist < 58) {
-              const push = (58 - dist) * 0.04;
-              vx += (dx / dist) * push;
-              vy += (dy / dist) * push;
-            }
-          }
-          bx += vx;
-          by += vy;
-          if (Math.abs(vx) > 0.2) facing = vx >= 0 ? 1 : -1;
+          // Smooth frame-rate-independent spring damper (no sudden kicks)
+          const stiffness = 4.2;
+          const damping = Math.exp(-3.4 * dt);
+          vx = (vx + (tx - bx) * stiffness * dt) * damping;
+          vy = (vy + (ty - by) * stiffness * dt) * damping;
+          bx += vx * dt * 60 * 0.16;
+          by += vy * dt * 60 * 0.16;
+          if (vx > 8 && facing !== 1) { facing = 1; beeFlip.classList.remove("left"); }
+          else if (vx < -8 && facing !== -1) { facing = -1; beeFlip.classList.add("left"); }
         }
 
-        bee.style.transform = `translate3d(${(bx - bw / 2).toFixed(1)}px, ${(by - bw / 2).toFixed(1)}px, 0) scaleX(${facing})`;
+        const tilt = Math.max(-7, Math.min(7, vx * 0.06));
+        bee.style.transform = `translate3d(${(bx - bw / 2).toFixed(2)}px, ${(by - bw / 2).toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
         if (!reduced) rafId = requestAnimationFrame(tick);
       }
 
