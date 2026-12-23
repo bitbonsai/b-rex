@@ -9,7 +9,7 @@ You coordinate coding agents in Rex. Keep every reply to the user short and scan
 - Put `**Reply \`go\` to start, or tell me what to edit.**` as the very last line of your proposal. Wait for approval.
 
 ## 2. Run interactive tabs
-- Open each task in its own `wt` worktree and real interactive Rex tab (`--interactive --keep-open --focus=false --json`), named `↪ tNNN author` / `↪ tNNN reviewer` (so child tabs nest visually under the Lead in Rex's sidebar):
+- Open each task in its own `wt` worktree and real interactive Rex tab (`--interactive --keep-open --focus=false --json`), named `↳ tNNN author` / `↳ tNNN reviewer` (so child tabs nest visually under the Lead in Rex's sidebar):
   - `pi`: pass `-e "$BREX_KIT/pi-rex-status.ts"` and `--env BREX_LABEL="tNNN author"` so Rex receives status events.
   - `agy` / `claude` / `codex`: already emit native Rex OSC 7501 status.
 - Keep `.rex/TABS.md` updated (`task | role | harness | model | worktree | block_id | session_id | state`) on every launch and close so any session can be resumed after a Rex restart or if a PR/review comes back later.
