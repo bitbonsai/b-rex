@@ -94,8 +94,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       font-size: 0.88rem;
       font-weight: 500;
     }
@@ -157,9 +157,20 @@
       color: #2c374b;
       text-wrap: balance;
     }
-    .lead a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    .lead a, .sub a, footer a {
+      text-decoration: none;
+      color: var(--ink);
+      padding: 1px 4px;
+      margin: 0 -4px;
+      border-radius: 5px;
+      background-image: linear-gradient(rgba(252, 201, 4, 0.52), rgba(252, 201, 4, 0.52));
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 100% 2px;
+      transition: background-size 0.22s ease-out, background-color 0.22s ease-out;
+    }
+    .lead a:hover, .sub a:hover, footer a:hover {
+      background-size: 100% 100%;
     }
     .cta-row {
       display: flex;
@@ -182,8 +193,8 @@
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 10px 24px rgba(16, 22, 34, 0.16);
-      backdrop-filter: blur(1px);
-      -webkit-backdrop-filter: blur(1px);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
     }
     .btn-primary:hover { transform: translateY(-1px); background: rgba(20, 23, 31, 0.92); }
     .btn-ghost {
@@ -191,8 +202,8 @@
       color: var(--ink);
       border: 1px solid var(--border);
       box-shadow: 0 6px 18px rgba(20, 32, 58, 0.06);
-      backdrop-filter: blur(1px);
-      -webkit-backdrop-filter: blur(1px);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
     }
     .btn-ghost:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.86); }
     .scroll-cue {
@@ -240,7 +251,6 @@
       max-width: 58ch;
       color: var(--muted);
     }
-    .sub a { text-decoration: underline; text-underline-offset: 3px; }
 
     .term {
       background: #11151d;
@@ -362,7 +372,6 @@
       color: var(--muted);
       font-size: 0.86rem;
     }
-    footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
     @media (max-width: 760px) {
       .grid, .workflow { grid-template-columns: 1fr; }
