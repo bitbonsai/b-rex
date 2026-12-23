@@ -61,11 +61,11 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: clamp(88px, 13vw, 126px);
-      height: clamp(88px, 13vw, 126px);
+      width: clamp(78px, 10.5vw, 114px);
+      height: clamp(78px, 10.5vw, 114px);
       pointer-events: none;
       will-change: transform;
-      z-index: 3;
+      z-index: 5;
       filter: drop-shadow(0 12px 14px rgba(25, 48, 28, 0.16));
     }
     .bee-wrap img {
@@ -135,11 +135,21 @@
     }
     h1 {
       margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.4vw, 16px);
       font-size: clamp(3.2rem, 9vw, 5.6rem);
       font-weight: 800;
       letter-spacing: -0.045em;
       line-height: 0.98;
       color: #101622;
+    }
+    .bee-anchor {
+      display: inline-block;
+      width: clamp(78px, 10.5vw, 114px);
+      height: clamp(78px, 10.5vw, 114px);
+      flex: none;
     }
     .lead {
       margin: 18px auto 28px;
@@ -363,7 +373,7 @@
     </header>
 
     <div class="hero-copy">
-      <h1>B-Rex</h1>
+      <h1><span class="bee-anchor" id="bee-anchor" aria-hidden="true"></span><span>B-Rex</span></h1>
       <p class="lead">Run a swarm of coding agents in <a href="https://www.superlogical.com/rex">Superlogical Rex</a>. Plan with one Lead tab while it runs tasks, reviews, and merges in interactive panes.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#start">Quick start</a>
@@ -430,6 +440,7 @@
       const bgCtx = bg.getContext("2d");
       const bee = document.getElementById("bee");
       const beeFlip = document.getElementById("bee-flip");
+      const beeAnchor = document.getElementById("bee-anchor");
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const P = 4;
@@ -533,7 +544,15 @@
       }
 
       let bx = 0, by = 0, vx = 0, vy = 0, facing = 1, lastT = 0;
+      let homeX = 0, homeY = 0, startT = 0;
       let cursor = null, cursorUntil = 0;
+
+      function measureHome() {
+        const hr = hero.getBoundingClientRect();
+        const ar = beeAnchor.getBoundingClientRect();
+        homeX = ar.left - hr.left + ar.width / 2;
+        homeY = ar.top - hr.top + ar.height / 2;
+      }
 
       function setCursor(e, ttl) {
         const rect = hero.getBoundingClientRect();
@@ -557,14 +576,19 @@
 
       function tick(t) {
         if (!visible) { rafId = 0; lastT = 0; return; }
+        if (!startT) startT = t;
         const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 0.016;
         lastT = t;
 
         drawGarden(t);
 
-        const bw = bee.offsetWidth || 110;
+        const bw = bee.offsetWidth || 96;
+        const awake = (t - startT) >= 3000;
         let tx, ty;
-        if (cursor && t < cursorUntil) {
+        if (!awake || reduced) {
+          tx = homeX;
+          ty = homeY;
+        } else if (cursor && t < cursorUntil) {
           const angle = t * 0.0014;
           const rx = 96 + Math.sin(t * 0.0011) * 16;
           const ry = 64 + Math.cos(t * 0.0013) * 12;
@@ -572,14 +596,13 @@
           ty = Math.min(H - bw * 0.5, Math.max(bw * 0.5, cursor.y + Math.sin(angle) * ry));
         } else {
           cursor = null;
-          tx = W * (0.5 + 0.32 * Math.sin(t * 0.00042));
-          ty = H * (0.66 + 0.09 * Math.sin(t * 0.00084));
+          tx = W * (0.5 + 0.32 * Math.sin((t - startT - 3000) * 0.00042));
+          ty = H * (0.66 + 0.09 * Math.sin((t - startT - 3000) * 0.00084));
         }
 
-        if (reduced) {
-          bx = W * 0.78; by = H * 0.68; facing = -1;
+        if (!awake || reduced) {
+          bx = homeX; by = homeY; vx = 0; vy = 0;
         } else {
-          // Smooth frame-rate-independent spring damper (no sudden kicks)
           const stiffness = 4.2;
           const damping = Math.exp(-3.4 * dt);
           vx = (vx + (tx - bx) * stiffness * dt) * damping;
@@ -590,7 +613,7 @@
           else if (vx < -8 && facing !== -1) { facing = -1; beeFlip.classList.add("left"); }
         }
 
-        const tilt = Math.max(-7, Math.min(7, vx * 0.06));
+        const tilt = awake ? Math.max(-7, Math.min(7, vx * 0.06)) : 0;
         bee.style.transform = `translate3d(${(bx - bw / 2).toFixed(2)}px, ${(by - bw / 2).toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
         if (!reduced) rafId = requestAnimationFrame(tick);
       }
@@ -602,7 +625,7 @@
 
       // Only rebuild on width change (ignores iOS Safari scroll bar resize)
       window.addEventListener("resize", () => {
-        if (Math.abs(hero.clientWidth - W) >= 2) buildScene();
+        if (Math.abs(hero.clientWidth - W) >= 2) { buildScene(); measureHome(); }
       });
 
       document.getElementById("copy").addEventListener("click", async (e) => {
@@ -612,8 +635,9 @@
       });
 
       buildScene();
-      bx = W * 0.22;
-      by = H * 0.66;
+      measureHome();
+      bx = homeX;
+      by = homeY;
       rafId = requestAnimationFrame(tick);
     })();
   </script>
