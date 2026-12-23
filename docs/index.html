@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>B-Rex · Coding agent swarm for Rex</title>
-  <meta name="description" content="Run a swarm of coding agents in Superlogical Rex. One Coordinator tab, parallel interactive tabs, and a small Lua watcher.">
+  <meta name="description" content="Run a swarm of coding agents in Superlogical Rex. One Lead tab, parallel interactive tabs, and a small Lua watcher.">
   <meta name="theme-color" content="#cde8ff">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="rexswarm-logo.svg">
@@ -231,6 +231,36 @@
     }
     pre .hi { color: #7dd3fc; }
 
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      max-width: 66ch;
+    }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .steps li::before {
+      content: counter(step);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #e9eff7;
+      color: var(--ink);
+      font: 600 0.78rem/24px var(--mono);
+      text-align: center;
+    }
+    .steps strong { color: var(--ink); font-weight: 650; }
+    .steps code { font: 600 0.85em var(--mono); background: #eef2f7; padding: 1px 6px; border-radius: 6px; color: var(--ink); }
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -299,7 +329,7 @@
 
     <div class="hero-copy">
       <h1>B-Rex</h1>
-      <p class="lead">Run a swarm of coding agents in <a href="https://www.superlogical.com/rex">Superlogical Rex</a>. One Coordinator tab hands out tasks, opens review tabs, and merges tested work.</p>
+      <p class="lead">Run a swarm of coding agents in <a href="https://www.superlogical.com/rex">Superlogical Rex</a>. One Lead tab plans the work, spawns parallel tabs, runs reviews, and merges tested changes.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#start">Quick start</a>
         <a class="btn btn-ghost" href="https://github.com/bitbonsai/b-rex">GitHub ↗</a>
@@ -326,23 +356,28 @@
 
     <section class="block" id="how">
       <h2>How it works</h2>
-      <p class="sub">The Coordinator opens a Git worktree and an interactive <code>pi</code>, <code>agy</code>, or <code>claude</code> tab for each task. When an author finishes, a background Lua watcher wakes the Coordinator to open a reviewer tab, route real bugs back to the open author tab, and merge once tests pass.</p>
+      <ol class="steps">
+        <li><strong>Plan with the Lead.</strong> Describe what you want built. The Lead inspects your repo, breaks the work into tasks, and waits for your go-ahead.</li>
+        <li><strong>Run in parallel.</strong> It opens a Git worktree and an interactive child tab (<code>↪ t001</code>, <code>↪ t002</code>) for as many ready tasks as can run at once.</li>
+        <li><strong>Review and fix.</strong> When a tab finishes, a Lua watcher wakes the Lead to open a review tab with another model and send real bugs back to the open author tab.</li>
+        <li><strong>Talk to any tab anytime.</strong> Every tab is a normal <code>pi</code>, <code>agy</code>, or <code>claude</code> pane. Steer through the Lead or jump straight into any worker tab.</li>
+      </ol>
       <div class="grid">
         <article class="card">
           <code>b-rex</code>
-          <p>Opens the Coordinator tab at the top of your Rex session and starts the background watcher.</p>
+          <p>Opens the <strong>🦖 B-Rex Lead</strong> tab at the top of your Rex session and starts the background watcher.</p>
         </article>
         <article class="card">
           <code>watch.lua</code>
-          <p>Watches worker tabs via Rex status events (OSC 7501). Wakes the Coordinator when a tab finishes, errors, or stays blocked for 5 seconds, and exits when the Coordinator closes.</p>
+          <p>Watches <code>↪ tNNN</code> tabs via Rex status events (OSC 7501). Wakes the Lead on finish, error, or 5s block, and exits when the Lead closes.</p>
         </article>
         <article class="card">
           <code>pi-rex-status.ts</code>
           <p>A 13-line Pi extension that reports <code>working</code> and <code>done</code> to Rex. <code>agy</code> and Claude Code report status natively.</p>
         </article>
         <article class="card">
-          <code>coordinator.md</code>
-          <p>Rules for inspecting your repo, filtering review nits, merging tested changes, logging sessions in <code>.rex/TABS.md</code>, and handing over at 50% context.</p>
+          <code>lead.md</code>
+          <p>Rules for inspecting your repo, filtering review nits, merging tested changes, tracking sessions in <code>.rex/TABS.md</code>, and handing over at 50% context.</p>
         </article>
       </div>
     </section>

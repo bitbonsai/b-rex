@@ -1,8 +1,8 @@
--- Session-wide Rex watcher: wakes the Coordinator when any worker tab (tNNN ...)
+-- Session-wide Rex watcher: wakes the Lead when any worker tab (↪ tNNN ...)
 -- finishes, stays blocked for 5s, resumes after being blocked, errors, or exits.
--- Ignores unrelated tabs in the session. Stops automatically when Coordinator closes.
+-- Ignores unrelated tabs in the session. Stops automatically when the Lead tab closes.
 local session = rex.session_id
-local coord = assert(rex.args.coord or os.getenv('BREX_COORD_BLOCK'), 'missing coord block')
+local coord = assert(rex.args.lead or rex.args.coord or os.getenv('BREX_LEAD_BLOCK'), 'missing lead block')
 local pending_block, was_blocked, last_state, queue, coord_busy = {}, {}, {}, {}, false
 
 local function label_for(block)
@@ -27,7 +27,7 @@ local function label_for(block)
 end
 
 local function is_worker(label)
-  return label ~= '' and label:match('^t%d+') ~= nil
+  return label ~= '' and (label:match('^↪%s*t%d+') ~= nil or label:match('^t%d+') ~= nil)
 end
 
 local function flush()
