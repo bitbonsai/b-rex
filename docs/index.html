@@ -164,18 +164,23 @@
       transition: transform 0.16s ease, background 0.16s ease;
     }
     .btn-primary {
-      background: #14171f;
+      background: rgba(20, 23, 31, 0.82);
       color: #fff;
-      box-shadow: 0 10px 24px rgba(16, 22, 34, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(16, 22, 34, 0.16);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
     }
-    .btn-primary:hover { transform: translateY(-1px); background: #232a38; }
+    .btn-primary:hover { transform: translateY(-1px); background: rgba(20, 23, 31, 0.92); }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.68);
       color: var(--ink);
       border: 1px solid var(--border);
       box-shadow: 0 6px 18px rgba(20, 32, 58, 0.06);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
     }
-    .btn-ghost:hover { transform: translateY(-1px); background: #fff; }
+    .btn-ghost:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.86); }
 
     .content {
       max-width: 920px;
