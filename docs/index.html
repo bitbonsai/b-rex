@@ -138,13 +138,17 @@
       letter-spacing: -0.045em;
       line-height: 0.98;
       color: #101622;
+      transition: gap 0.8s ease-out;
     }
+    h1.roaming { gap: 0; }
     .bee-anchor {
       display: inline-block;
       width: clamp(78px, 10.5vw, 114px);
       height: clamp(78px, 10.5vw, 114px);
       flex: none;
+      transition: width 0.8s ease-out;
     }
+    h1.roaming .bee-anchor { width: 0; }
     .lead {
       margin: 18px auto 28px;
       max-width: 500px;
@@ -432,6 +436,7 @@
       const bgCtx = bg.getContext("2d");
       const bee = document.getElementById("bee");
       const beeAnchor = document.getElementById("bee-anchor");
+      const heroTitle = beeAnchor.parentElement;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const P = 4;
@@ -575,6 +580,9 @@
 
         const bw = bee.offsetWidth || 96;
         const awake = (t - startT) >= 3000;
+        if (awake && !reduced && !heroTitle.classList.contains("roaming")) {
+          heroTitle.classList.add("roaming");
+        }
         let tx, ty;
         if (!awake || reduced) {
           tx = homeX;
