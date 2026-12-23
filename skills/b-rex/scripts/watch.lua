@@ -6,24 +6,17 @@ local coord = assert(rex.args.lead or rex.args.coord or os.getenv('BREX_LEAD_BLO
 local pending_block, was_blocked, last_state, queue, coord_busy = {}, {}, {}, {}, false
 
 local function label_for(block)
-  local rb = rex.exec({'rex', 'block', 'list', '-s', session, '--json'})
-  local rw = rex.exec({'rex', 'window', 'list', '-s', session, '--json'})
-  if rb and rb.ok and rw and rw.ok then
-    local okb, db = pcall(rex.json.decode, rb.stdout)
-    local okw, dw = pcall(rex.json.decode, rw.stdout)
-    if okb and okw and db and db.blocks and dw and dw.windows then
-      local wid, blabel
-      for _, b in ipairs(db.blocks) do
-        if b.block_id == block then wid = b.window_id; blabel = b.label; break end
-      end
-      if wid then
-        for _, w in ipairs(dw.windows) do
-          if w.window_id == wid and w.label and w.label ~= '' then
-            if blabel and blabel ~= '' and blabel ~= 'shell' and blabel ~= w.label then
-              return w.label .. ' (' .. blabel .. ')'
-            end
-            return w.label
+  local view = rex.session.view{}
+  if not view or not view.windows then return '' end
+  for _, w in ipairs(view.windows) do
+    for _, layer in ipairs(w.layers or {}) do
+      for _, b in ipairs(layer.blocks or {}) do
+        if b.block_id == block then
+          local wl = w.label or ''
+          if b.label and b.label ~= '' and b.label ~= 'shell' and b.label ~= wl then
+            return wl .. ' (' .. b.label .. ')'
           end
+          return wl
         end
       end
     end
