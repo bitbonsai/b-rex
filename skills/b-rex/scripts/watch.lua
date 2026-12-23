@@ -32,7 +32,7 @@ local function flush()
   if coord_busy or #queue == 0 then return end
   local msg = table.concat(queue, ' | ')
   queue = {}
-  rex.exec({'rex', 'send', '-s', session, '--submit', '-b', coord, '[B-Rex] ' .. msg})
+  rex.block(coord):input{ parts = { { paste = '[B-Rex] ' .. msg }, { key = 'enter' } } }
 end
 
 local function notify(block, label, state, msg)
