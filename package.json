@@ -1,5 +1,5 @@
 {
-  "name": "b-rex",
+  "name": "@bitbonsai/b-rex",
   "version": "0.1.0",
   "description": "Agent Skill for running a swarm of coding agents in Superlogical Rex",
   "license": "MIT",
