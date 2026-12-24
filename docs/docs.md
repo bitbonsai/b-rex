@@ -80,7 +80,7 @@ Reviewers are instructed to separate real bugs (correctness, data loss, security
 - **Events subscribed:** `terminal.program_status_changed`, `terminal.child_exited`, `block_closed`.
 - **Tab filtering:** calls `rex.session.view{}` to resolve each `block_id` to its window label and pane label (e.g. `↪ t001 (t001 reviewer)`). Ignores unrelated tabs whose window label does not start with `↪ tNNN`, `↳ tNNN`, or `tNNN`.
 - **5-second `blocked` debounce:** uses `rex.after(5, fn)` when a worker emits `blocked`. If you approve a quick prompt within 5 seconds, the timer cancels and the Lead is never interrupted. If it stays blocked, the Lead is notified, and a `resumed` event fires once the tab returns to `working`.
-- **Deduplication & queuing:** consecutive identical states on the same block are ignored. If the Lead tab is currently `working`, the watcher queues notifications. When the turn ends, it pastes them into the Lead pane and presses Enter. On Rex 1.0.1 it uses `block.event` for both actions.
+- **Deduplication & queuing:** The watcher ignores consecutive repeats of the same status from a pane. While the Lead is `working`, it queues notifications. When the turn ends, it uses `block.event` to paste the queued messages into the Lead pane and press Enter.
 - **Auto-exit:** closing the Lead tab triggers `rex.stop(0)`, so no background watcher process is left behind.
 
 ### Status reporting (OSC 7501)
