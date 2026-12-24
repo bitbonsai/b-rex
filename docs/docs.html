@@ -186,7 +186,7 @@ npx skills add bitbonsai/b-rex</code></pre>
         <li><strong>Events:</strong> <code>terminal.program_status_changed</code>, <code>terminal.child_exited</code>, <code>block_closed</code>.</li>
         <li><strong>Tab filtering:</strong> calls <code>rex.session.view{}</code> to resolve each <code>block_id</code> to its window and pane label (e.g. <code>↪&#xFE0E; t001 (t001 reviewer)</code>). Ignores tabs that do not match <code>↪&#xFE0E; tNNN</code>, <code>↳ tNNN</code>, or <code>tNNN</code>.</li>
         <li><strong>5-second <code>blocked</code> debounce:</strong> uses <code>rex.after(5, fn)</code> so approving a quick prompt never interrupts the Lead. If a tab stays blocked past 5 seconds, the Lead is notified, and a <code>resumed</code> event fires once it returns to <code>working</code>.</li>
-        <li><strong>Deduplication &amp; queuing:</strong> ignores repeated identical states on the same block. While the Lead is <code>working</code>, events queue in memory and flush via <code>rex.block(lead):input{ parts = { { paste = ... }, { key = 'enter' } } }</code> when the Lead finishes its turn.</li>
+        <li><strong>Deduplication &amp; queuing:</strong> ignores repeated identical states on the same block. While the Lead is <code>working</code>, the watcher queues notifications. When the turn ends, it pastes them into the Lead pane and presses Enter. On Rex 1.0.1 it uses <code>block.event</code> for both actions.</li>
         <li><strong>Auto-exit:</strong> closing the Lead tab calls <code>rex.stop(0)</code> so no background process is left behind.</li>
       </ul>
 

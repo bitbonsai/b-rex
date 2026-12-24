@@ -31,8 +31,18 @@ end
 local function flush()
   if coord_busy or #queue == 0 then return end
   local msg = table.concat(queue, ' | ')
+  if type(rex.block) == 'function' then
+    rex.block(coord):input{ parts = { { paste = '[B-Rex] ' .. msg }, { key = 'enter' } } }
+  else
+    -- Rex 1.0.1 sends ordered input events to a specific block.
+    local function send(kind, payload)
+      assert(rex.call('block.event', { session_id = session, block_id = coord,
+        event = { type = kind, payload = payload } }))
+    end
+    send('paste', { text = '[B-Rex] ' .. msg })
+    send('key', { key = 'enter', action = 'press' })
+  end
   queue = {}
-  rex.block(coord):input{ parts = { { paste = '[B-Rex] ' .. msg }, { key = 'enter' } } }
 end
 
 local function notify(block, label, state, msg)
