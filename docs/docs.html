@@ -167,7 +167,7 @@ npx skills add bitbonsai/b-rex</code></pre>
         <li>Rex piles the author and reviewer icons in the sidebar, cutting sidebar clutter in half.</li>
         <li>The author pane stays open with its full conversation, so fixes usually take under a minute.</li>
         <li>On iPhone, swipe left and right to switch between author and reviewer panes.</li>
-        <li>Once verified and merged, one <code>rex window close</code> closes both panes together.</li>
+        <li>Once verified and merged, one <code>rex window close</code> closes both panes together (to close a single pane without closing the window, run <code>rex block close -s "$REX_BLOCK" &lt;block_id&gt;</code> — positional arg, no <code>-b</code>).</li>
       </ul>
 
       <h3>Review nit-filtering</h3>
@@ -192,6 +192,17 @@ npx skills add bitbonsai/b-rex</code></pre>
 
       <h3>Status reporting (OSC 7501)</h3>
       <p>Rex's <a href="https://www.superlogical.com/rex/docs/build/program-status">Program Status Protocol (OSC 7501)</a> drives both <code>watch.lua</code> and Rex's native UI (top-right blue dot when <code>done</code>, top-right red dot when <code>blocked</code>, three dots while <code>working</code>, plus macOS and iOS notifications). Pi (1.1.0+), <code>agy</code>, Claude Code, and Codex all report OSC 7501 natively.</p>
+
+      <h3>Harness launch flags</h3>
+      <table>
+        <thead><tr><th>Harness</th><th>Interactive launch command</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>agy</code></td><td><code>agy --model "&lt;name&gt;" [--mode plan] --dangerously-skip-permissions -i "&lt;prompt&gt;"</code></td><td>Use <code>--model</code> + <code>-i</code> (not <code>-m</code> or a positional prompt); add <code>--mode plan</code> for read-only reviewers.</td></tr>
+          <tr><td><code>codex</code></td><td><code>codex --yolo -m &lt;model&gt; "&lt;prompt&gt;"</code></td><td>Always pass <code>--yolo</code>.</td></tr>
+          <tr><td><code>claude</code></td><td><code>claude --model &lt;name&gt; --effort &lt;level&gt; --dangerously-skip-permissions "&lt;prompt&gt;"</code></td><td>Positional prompt.</td></tr>
+          <tr><td><code>pi</code></td><td><code>pi --model "&lt;provider/id&gt;:&lt;thinking&gt;" "&lt;prompt&gt;"</code></td><td>Optional <code>:&lt;thinking&gt;</code> suffix sets reasoning level.</td></tr>
+        </tbody>
+      </table>
 
       <h3>Local state files (<code>.rex/</code>)</h3>
       <p>Add <code>.rex/</code> to your project's <code>.gitignore</code>.</p>

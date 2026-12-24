@@ -60,7 +60,7 @@ Because both panes live in one window:
 - Rex piles the author and reviewer icons in the sidebar (keeping the sidebar half as tall).
 - The author pane stays open with its full conversation, so review fixes usually take under a minute.
 - On iPhone, you swipe left and right between author and reviewer.
-- Once tests pass and the branch merges, a single `rex window close` closes both panes together.
+- Once tests pass and the branch merges, a single `rex window close` closes both panes together (to close a single pane without closing the window, run `rex block close -s "$REX_BLOCK" <block_id>` — positional arg, no `-b`).
 
 ### Review nit-filtering
 
@@ -86,6 +86,15 @@ Reviewers are instructed to separate real bugs (correctness, data loss, security
 ### Status reporting (OSC 7501)
 
 Rex's [Program Status Protocol (OSC 7501)](https://www.superlogical.com/rex/docs/build/program-status) drives both `watch.lua` and Rex's native UI (top-right blue dot when `done`, top-right red dot when `blocked`, three dots while `working`, plus macOS and iOS notifications). Pi (1.1.0+), `agy`, Claude Code, and Codex all report OSC 7501 natively.
+
+### Harness launch flags
+
+| Harness | Interactive launch command | Notes |
+| --- | --- | --- |
+| `agy` | `agy --model "<name>" [--mode plan] --dangerously-skip-permissions -i "<prompt>"` | Use `--model` + `-i` (not `-m` or a positional prompt); add `--mode plan` for read-only reviewers. |
+| `codex` | `codex --yolo -m <model> "<prompt>"` | Always pass `--yolo`. |
+| `claude` | `claude --model <name> --effort <level> --dangerously-skip-permissions "<prompt>"` | Positional prompt. |
+| `pi` | `pi --model "<provider/id>:<thinking>" "<prompt>"` | Optional `:<thinking>` suffix sets reasoning level. |
 
 ### Local state files (`.rex/`)
 

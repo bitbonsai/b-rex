@@ -28,6 +28,11 @@ Resolve `scripts/watch.lua` relative to this skill's directory.
 
 ## 2. Run interactive child tabs
 - Open each task in its own `wt` worktree and one interactive Rex tab (`rex window new -s "$REX_BLOCK" "↪ tNNN" -c <worktree> --interactive --keep-open --focus=false --json`). `pi` (1.1.0+), `agy`, `claude`, and `codex` all emit native Rex OSC 7501 status.
+- Harness launch flags:
+  - `agy`: `agy --model "<name>" [--mode plan] --dangerously-skip-permissions -i "<prompt>"` (`--model` + `-i`, not `-m` / positional; add `--mode plan` for read-only reviewers)
+  - `codex`: always pass `--yolo` (e.g. `codex --yolo -m <model> "<prompt>"`)
+  - `claude`: `claude --model <name> --effort <level> --dangerously-skip-permissions "<prompt>"`
+  - `pi`: `pi --model "<provider/id>:<thinking>" "<prompt>"`
 - Keep `.rex/TABS.md` updated (`task | role | harness | model | worktree | block_id | session_id | state`) on every launch and close so any session can be resumed after a Rex restart or if a PR/review comes back later.
 - Never poll tabs. `watch.lua` wakes you automatically with `[B-Rex] ...` whenever a child tab finishes, errors, stays blocked for 5 seconds, or resumes.
 - Tell workers: work only in this worktree, run fast local checks, never read `.env` or print tokens, commit, and stop.
@@ -35,7 +40,7 @@ Resolve `scripts/watch.lua` relative to this skill's directory.
 ## 3. Review, merge, and handover
 - When `[B-Rex]` wakes you for a finished author, verify git status/diff, then open a read-only reviewer in a **split pane** beside the author (`rex split -s "$REX_BLOCK" -b <author_block> --split=right --label "tNNN reviewer" -c <worktree> --interactive --keep-open --focus=false --json -- ...`). Tell reviewers to flag only real bugs, data loss, security issues, or missed brief requirements (mark style or minor edge cases as non-blocking).
 - Keep both panes open. Before forwarding feedback with `rex send -s "$REX_BLOCK" --submit -b <block_id> "<msg>"`, filter out non-blocking nits yourself and send only genuine blockers. When sending the fix back to the reviewer pane, state which items were skipped as non-blocking so the reviewer doesn't re-flag them. Cap at 3 rounds, then ask the user.
-- Once approved, merge and run the project's verification command. Only after it passes, close the task window (`rex window close`, closing both panes together), remove the worktree (`wt remove`), and start newly unlocked tasks.
+- Once approved, merge and run the project's verification command. Only after it passes, close the task window (`rex window close`, closing both panes together; to close a single pane use `rex block close -s "$REX_BLOCK" <block_id>` — positional arg, no `-b`), remove the worktree (`wt remove`), and start newly unlocked tasks.
 - When the user asks for status, run one single bash command (`git log --oneline -5`, `tail -10 .rex/watch.log`, and `rex window list -s "$REX_BLOCK"`) and answer in 3 short lines including a rough ETA — never run `rex capture` on healthy working tabs.
 - When `[B-Rex]` reports a tab `blocked`, tell the user which tab and message in one line — never answer permission prompts for them.
 - At ~50% context, write `.rex/HANDOVER.md`, open a fresh interactive Lead tab (asking it to load the `b-rex` skill), confirm it read `.rex/HANDOVER.md` and `.rex/TABS.md`, and close yourself.
