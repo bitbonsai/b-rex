@@ -72,7 +72,6 @@ Reviewers are instructed to separate real bugs (correctness, data loss, security
 
 - [`skills/b-rex/SKILL.md`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/SKILL.md): Lead workflow rules, bootstrap, nit-filtering, and 50% handover.
 - [`skills/b-rex/scripts/watch.lua`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/watch.lua): Session-wide Rex Lua watcher (no subprocesses).
-- [`skills/b-rex/scripts/pi-rex-status.ts`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/pi-rex-status.ts): 13-line Pi OSC 7501 extension.
 
 ### `watch.lua` internals
 
@@ -86,10 +85,7 @@ Reviewers are instructed to separate real bugs (correctness, data loss, security
 
 ### Status reporting (OSC 7501)
 
-Rex's [Program Status Protocol (OSC 7501)](https://www.superlogical.com/rex/docs/build/program-status) drives both `watch.lua` and Rex's native UI (top-right blue dot when `done`, top-right red dot when `blocked`, three dots while `working`, plus macOS and iOS notifications).
-
-- **`agy`, Claude Code, and Codex:** report OSC 7501 natively.
-- **Pi:** load `-e <skill_dir>/scripts/pi-rex-status.ts` with `--env BREX_LABEL="tNNN author"` so `agent_start` emits `working` and `agent_end` emits `done`.
+Rex's [Program Status Protocol (OSC 7501)](https://www.superlogical.com/rex/docs/build/program-status) drives both `watch.lua` and Rex's native UI (top-right blue dot when `done`, top-right red dot when `blocked`, three dots while `working`, plus macOS and iOS notifications). Pi (1.1.0+), `agy`, Claude Code, and Codex all report OSC 7501 natively.
 
 ### Local state files (`.rex/`)
 
@@ -106,5 +102,4 @@ Add `.rex/` to your project's `.gitignore`.
 | Variable | Effect |
 | --- | --- |
 | `BREX_HARNESSES` | Optional comma-separated allowlist (for example `pi,agy`) to restrict which CLIs the Lead proposes. Repo or parent `AGENTS.md` preferences are also respected. |
-| `BREX_LABEL` | Label emitted in OSC 7501 messages by `pi-rex-status.ts`. |
 | `BREX_SKILL_DIR` | Overrides the target directory when running `npx @bitbonsai/b-rex` (defaults to `~/.agents/skills/b-rex`). |

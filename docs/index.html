@@ -341,7 +341,7 @@
     .steps code { font: 600 0.85em var(--mono); background: #eef2f7; padding: 1px 6px; border-radius: 6px; color: var(--ink); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
     .card {
@@ -453,10 +453,6 @@
         <article class="card">
           <code>scripts/watch.lua</code>
           <p>Watches <code>↪&#xFE0E; tNNN</code> tabs via Rex status events (OSC 7501). Wakes the Lead on finish, error, or 5s block, and exits when the Lead closes.</p>
-        </article>
-        <article class="card">
-          <code>scripts/pi-rex-status.ts</code>
-          <p>A 13-line Pi extension that reports <code>working</code> and <code>done</code> to Rex. <code>agy</code>, Claude Code, and Codex report status natively.</p>
         </article>
       </div>
     </section>

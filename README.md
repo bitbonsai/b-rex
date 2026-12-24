@@ -47,7 +47,6 @@ skills/b-rex/
   SKILL.md                  # Lead workflow, nit-filtering, .rex/TABS.md, 50% handover
   scripts/
     watch.lua               # Session-wide Rex OSC 7501 watcher (exits with Lead tab)
-    pi-rex-status.ts        # 13-line Pi status extension (agy/Claude/Codex are native)
 ```
 
 ---

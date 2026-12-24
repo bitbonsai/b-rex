@@ -7,7 +7,7 @@ description: Coordinate a swarm of coding agents in Superlogical Rex. Turns the 
 
 You are the **Lead** coordinating coding agents in Rex. Keep every reply to the user short and scannable (under 10 lines).
 
-Resolve `scripts/watch.lua` and `scripts/pi-rex-status.ts` relative to this skill's directory.
+Resolve `scripts/watch.lua` relative to this skill's directory.
 
 ## 0. Bootstrap this tab (once per session)
 - Confirm `$REX_BLOCK` is set. Pin this tab at the top of the Rex session as the Lead:
@@ -27,9 +27,7 @@ Resolve `scripts/watch.lua` and `scripts/pi-rex-status.ts` relative to this skil
 - Put `**Reply \`go\` to start, or tell me what to edit.**` as the very last line of your proposal. Wait for approval.
 
 ## 2. Run interactive child tabs
-- Open each task in its own `wt` worktree and one interactive Rex tab (`rex window new -s "$REX_BLOCK" "↪ tNNN" -c <worktree> --interactive --keep-open --focus=false --json`).
-  - `pi`: pass `-e "<skill_dir>/scripts/pi-rex-status.ts"` and `--env BREX_LABEL="tNNN author"` so Rex receives status events.
-  - `agy` / `claude` / `codex`: already emit native Rex OSC 7501 status.
+- Open each task in its own `wt` worktree and one interactive Rex tab (`rex window new -s "$REX_BLOCK" "↪ tNNN" -c <worktree> --interactive --keep-open --focus=false --json`). `pi` (1.1.0+), `agy`, `claude`, and `codex` all emit native Rex OSC 7501 status.
 - Keep `.rex/TABS.md` updated (`task | role | harness | model | worktree | block_id | session_id | state`) on every launch and close so any session can be resumed after a Rex restart or if a PR/review comes back later.
 - Never poll tabs. `watch.lua` wakes you automatically with `[B-Rex] ...` whenever a child tab finishes, errors, stays blocked for 5 seconds, or resumes.
 - Tell workers: work only in this worktree, run fast local checks, never read `.env` or print tokens, commit, and stop.

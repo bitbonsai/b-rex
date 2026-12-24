@@ -12,7 +12,6 @@
 
 - [SKILL.md](https://raw.githubusercontent.com/bitbonsai/b-rex/main/skills/b-rex/SKILL.md): Lead agent rules, tab bootstrap, split-pane reviews, nit-filtering, session tracking, and 50% context handover.
 - [scripts/watch.lua](https://raw.githubusercontent.com/bitbonsai/b-rex/main/skills/b-rex/scripts/watch.lua): Pure native Rex Lua session watcher (0 subprocesses).
-- [scripts/pi-rex-status.ts](https://raw.githubusercontent.com/bitbonsai/b-rex/main/skills/b-rex/scripts/pi-rex-status.ts): 13-line Pi extension emitting OSC 7501 working/done status.
 
 ## Install
 

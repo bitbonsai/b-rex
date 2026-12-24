@@ -178,7 +178,6 @@ npx skills add bitbonsai/b-rex</code></pre>
       <ul>
         <li><a href="https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/SKILL.md" target="_blank" rel="noopener"><code>skills/b-rex/SKILL.md</code></a>: Lead rules, bootstrap, nit-filtering, and 50% handover.</li>
         <li><a href="https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/watch.lua" target="_blank" rel="noopener"><code>skills/b-rex/scripts/watch.lua</code></a>: Session-wide Rex Lua watcher (no subprocesses).</li>
-        <li><a href="https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/pi-rex-status.ts" target="_blank" rel="noopener"><code>skills/b-rex/scripts/pi-rex-status.ts</code></a>: 13-line Pi OSC 7501 extension.</li>
       </ul>
 
       <h3><code>watch.lua</code> internals</h3>
@@ -192,7 +191,7 @@ npx skills add bitbonsai/b-rex</code></pre>
       </ul>
 
       <h3>Status reporting (OSC 7501)</h3>
-      <p>Rex's <a href="https://www.superlogical.com/rex/docs/build/program-status">Program Status Protocol (OSC 7501)</a> drives both <code>watch.lua</code> and Rex's native UI (top-right blue dot when <code>done</code>, top-right red dot when <code>blocked</code>, three dots while <code>working</code>, plus macOS and iOS notifications). <code>agy</code>, Claude Code, and Codex report OSC 7501 natively; Pi uses <code>scripts/pi-rex-status.ts</code>.</p>
+      <p>Rex's <a href="https://www.superlogical.com/rex/docs/build/program-status">Program Status Protocol (OSC 7501)</a> drives both <code>watch.lua</code> and Rex's native UI (top-right blue dot when <code>done</code>, top-right red dot when <code>blocked</code>, three dots while <code>working</code>, plus macOS and iOS notifications). Pi (1.1.0+), <code>agy</code>, Claude Code, and Codex all report OSC 7501 natively.</p>
 
       <h3>Local state files (<code>.rex/</code>)</h3>
       <p>Add <code>.rex/</code> to your project's <code>.gitignore</code>.</p>
@@ -210,7 +209,6 @@ npx skills add bitbonsai/b-rex</code></pre>
         <thead><tr><th>Variable</th><th>Effect</th></tr></thead>
         <tbody>
           <tr><td><code>BREX_HARNESSES</code></td><td>Optional comma-separated allowlist (e.g. <code>pi,agy</code>) to restrict proposed CLIs. Repo or parent <code>AGENTS.md</code> preferences are also respected.</td></tr>
-          <tr><td><code>BREX_LABEL</code></td><td>Label emitted in OSC 7501 messages by <code>pi-rex-status.ts</code>.</td></tr>
           <tr><td><code>BREX_SKILL_DIR</code></td><td>Overrides the install directory for <code>npx @bitbonsai/b-rex</code> (defaults to <code>~/.agents/skills/b-rex</code>).</td></tr>
         </tbody>
       </table>
