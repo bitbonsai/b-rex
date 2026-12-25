@@ -23,7 +23,8 @@ Resolve `scripts/watch.lua` relative to this skill's directory.
 ## 1. Inspect before asking
 - Check the repo, any existing `.plans/`, verification scripts, and installed harnesses (`pi --list-models`, `agy models`, `claude`, `codex`).
 - Respect `BREX_HARNESSES` or repo/parent `AGENTS.md`. If multiple harnesses exist, list them and suggest which to use (so the user can keep one like `claude` for work).
-- Propose the task breakdown, concurrency, and cross-family author/reviewer pairs based on real dependencies and build contention. For every task, always list the **harness, model, and effort/thinking level** for both author and reviewer (for example: `t001 (parallel wt · pi / deepseek-v4.1-flash · low → review: agy / gemini-4-neon-medium)`).
+- **Default to parallel (Wave 1).** List the exact files or directories each task owns. Only schedule a task `after tNNN` if both edit the same file or it must import or compile code from `tNNN`. Name the conflicting file or required code for every `after` in the proposal. For a shared schema, route, or doc contract alone, pin the contract in both briefs and run in parallel. Stagger expensive builds, not independent tasks.
+- Propose the task breakdown, concurrency, and cross-family author/reviewer pairs. For every task, always list the **harness, model, and effort/thinking level** for both author and reviewer (for example: `t001 (parallel wt · pi / deepseek-v4.1-flash · low → review: agy / gemini-4-neon-medium)`).
 - Put `**Reply \`go\` to start, or tell me what to edit.**` as the very last line of your proposal. Wait for approval.
 
 ## 2. Run interactive child tabs
