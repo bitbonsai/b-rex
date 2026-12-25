@@ -60,7 +60,7 @@ end
 rex.on('terminal.program_status_changed', function(ctx, ev)
   local block, state, msg = ctx.block_id, ev.record.state, ev.record.msg or ''
   if block == coord then
-    coord_busy = (state == 'working')
+    coord_busy = (state == 'working' or state == 'blocked')
     if not coord_busy then flush() end
     return
   end

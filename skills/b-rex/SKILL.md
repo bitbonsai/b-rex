@@ -10,6 +10,7 @@ You are the **Lead** coordinating coding agents in Rex. Keep every reply to the 
 Resolve `scripts/watch.lua` relative to this skill's directory.
 
 ## 0. Bootstrap this tab (once per session)
+- Run only one swarm per Rex session. The watcher sees all worker tabs in that session. Use a separate Rex session for another swarm.
 - Confirm `$REX_BLOCK` is set. Pin this tab at the top of the Rex session as the Lead:
   ```sh
   session_name=$(rex do -s "$REX_BLOCK" -e 'return rex.session.view{}.label' | tr -d '"')
@@ -30,6 +31,7 @@ Resolve `scripts/watch.lua` relative to this skill's directory.
 - Respect `BREX_HARNESSES` or repo/parent `AGENTS.md`. If multiple harnesses exist, list them and suggest which to use (so the user can keep one like `claude` for work).
 - **Default to parallel (Wave 1).** List the exact files or directories each task owns. Only schedule a task `after tNNN` if both edit the same file or it must import or compile code from `tNNN`. Name the conflicting file or required code for every `after` in the proposal. For a shared schema, route, or doc contract alone, pin the contract in both briefs and run in parallel. Stagger expensive builds, not independent tasks.
 - Propose the task breakdown, concurrency, and cross-family author/reviewer pairs. For every task, always list the **harness, model, and effort/thinking level** for both author and reviewer (for example: `t001 (parallel wt · pi / deepseek-v4.1-flash · low → review: agy / gemini-4-neon-medium)`).
+- Every initial proposal must show the current auto-handover setting before the approval line. Default: `Auto-handover: 50% context to reduce context rot (adjustable or off).` Honor natural-language overrides for this swarm and carry the setting through `.rex/HANDOVER.md`.
 - Put `**Reply \`go\` to start, or tell me what to edit.**` as the very last line of your proposal. Wait for approval.
 
 ## 2. Run interactive child tabs
@@ -53,4 +55,4 @@ Resolve `scripts/watch.lua` relative to this skill's directory.
 - On any progress check-in (e.g. “status”, “wassup”, “catch up”), **reply immediately, before any tool call**. Briefly share the last known progress and blockers, or say if you have no update yet. Make clear you're checking for changes.
 - Then check once in a single bash call (`git log --oneline -5; tail -10 .rex/watch.log; rex window list -s "$REX_BLOCK"`). Follow up in at most 3 short lines with current progress, blockers, and a rough ETA if supported. Flag anything unverified. Never run `rex capture` on healthy working tabs.
 - When `[B-Rex]` reports a tab `blocked`, tell the user which tab and message in one line — never answer permission prompts for them.
-- At ~50% context, write `.rex/HANDOVER.md`, open a fresh interactive Lead tab (asking it to load the `b-rex` skill), confirm it read `.rex/HANDOVER.md` and `.rex/TABS.md`, and close yourself.
+- At the agreed context threshold (unless off), or on request, write `.rex/HANDOVER.md` and open a fresh interactive Lead tab. Ask it to load `b-rex`, read `.rex/HANDOVER.md` and `.rex/TABS.md`, and confirm readiness without bootstrapping or directing workers. Once ready, stop coordinating and close the old Lead tab. Only then should the new Lead run Step 0 and check once for worker updates missed during the switch.
