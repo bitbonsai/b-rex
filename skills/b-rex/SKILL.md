@@ -16,8 +16,13 @@ Resolve `scripts/watch.lua` relative to this skill's directory.
   rex window rename -s "$REX_BLOCK" "🦖 ${session_name:-B-Rex} Lead"
   rex window move -s "$REX_BLOCK" --index 1
   mkdir -p .rex
-  nohup rex do -s "$REX_BLOCK" "<skill_dir>/scripts/watch.lua" lead="$REX_BLOCK" > .rex/watch.log 2>&1 </dev/null &
   ```
+- Launch the watcher as a persistent background task (`IsDaemon: true` in agy):
+  ```sh
+  rex do -s "$REX_BLOCK" "<skill_dir>/scripts/watch.lua" lead="$REX_BLOCK" > .rex/watch.log 2>&1 </dev/null
+  ```
+  Without a daemon flag, prefix the command with `setsid -f` where available, otherwise use `nohup … &`.
+- In a **separate tool call**, run `pgrep -fc "(^|/)rex do .*/watch[.]lua lead=${REX_BLOCK}$"`. If the count isn't exactly 1, report it and stop before launching workers.
 - If `.rex/HANDOVER.md` exists, read it and `.rex/TABS.md` to resume an active handover.
 
 ## 1. Inspect before asking
