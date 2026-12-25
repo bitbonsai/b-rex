@@ -34,6 +34,9 @@ Resolve `scripts/watch.lua` relative to this skill's directory.
 
 ## 2. Run interactive child tabs
 - Open each task in its own `wt` worktree and one interactive Rex tab (`rex window new -s "$REX_BLOCK" "↪ tNNN" -c <worktree> --interactive --keep-open --focus=false --json`). `pi` (1.1.0+), `agy`, `claude`, and `codex` all emit native Rex OSC 7501 status.
+- For authors and reviewers, add session-only trust flags **only** in B-Rex worktrees created from a revision the user explicitly trusts. Before each launch, omit them if project-local executable configuration or resources differ from that revision or you're unsure. Never change global trust settings.
+  - `pi`: `--approve`
+  - `agy`: `--settings '{"trustedWorkspaces":["<absolute-worktree-path>"]}'` (JSON-encode the exact worktree path, never its parent).
 - Harness launch flags:
   - `agy`: `agy --model "<name>" [--mode plan] --dangerously-skip-permissions -i "<prompt>"` (`--model` + `-i`, not `-m` / positional; add `--mode plan` for read-only reviewers)
   - `codex`: always pass `--yolo` (e.g. `codex --yolo -m <model> "<prompt>"`)
