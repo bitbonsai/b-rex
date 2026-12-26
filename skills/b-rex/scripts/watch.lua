@@ -25,7 +25,7 @@ local function label_for(block)
 end
 
 local function is_worker(label)
-  return label ~= '' and (label:match('^↳%s*t%d+') ~= nil or label:match('^↪%s*t%d+') ~= nil or label:match('^t%d+') ~= nil)
+  return label:match('^↪') or label:match('^↳') or label:match('^t%d+')
 end
 
 local function flush()
