@@ -46,9 +46,13 @@ B-Rex splits the two jobs:
 - **The Lead (LLM)** owns judgment: breaking down tasks, picking models, filtering non-blocking review nits, verifying merges, and handling unexpected failures.
 - **`watch.lua` (Lua)** owns waiting: it runs with zero LLM tokens and zero polling, waking the Lead through Rex's event bus the moment a worker finishes, errors, blocks, or resumes.
 
+### Optional hidden Coordinator
+
+To keep worker updates from ever interrupting you mid-sentence, ask the Lead to run with a **hidden Coordinator**. The Lead stays zoomed in the visible `🦖 <session> Lead` tab for planning and conversation, while a hidden split pane runs `watch.lua` and dispatches, reviews, and merges workers in the background. Unzoom anytime to inspect blockers.
+
 ### One tab per task, split panes for reviews
 
-Each task gets one Git worktree (via `wt`) and one Rex tab named `↪ tNNN`. When the author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:
+Each task gets its own Worktrunk worktree (`wt switch --create --no-cd --yes <branch>`) and one Rex tab named `↪ tNNN`. When the author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:
 
 ```sh
 rex split -s "$REX_BLOCK" -b <author_block> --split=right --label "tNNN reviewer" \
@@ -91,10 +95,10 @@ Rex's [Program Status Protocol (OSC 7501)](https://www.superlogical.com/rex/docs
 
 | Harness | Interactive launch command | Notes |
 | --- | --- | --- |
-| `agy` | `agy --model "<name>" [--mode plan] --dangerously-skip-permissions -i "<prompt>"` | Use `--model` + `-i` (not `-m` or a positional prompt); add `--mode plan` for read-only reviewers. |
+| `agy` | `agy --model "<name>" [--mode plan] --dangerously-skip-permissions -i "<prompt>"` | Use `--model` + `-i` (not `-m` or a positional prompt); add `--mode plan` for read-only reviewers. Optional `--settings '{"trustedWorkspaces":["<abs-worktree-path>"]}'` in trusted worktrees. |
 | `codex` | `codex --yolo -m <model> "<prompt>"` | Always pass `--yolo`. |
-| `claude` | `claude --model <name> --effort <level> --dangerously-skip-permissions "<prompt>"` | Positional prompt. |
-| `pi` | `pi --model "<provider/id>:<thinking>" "<prompt>"` | Optional `:<thinking>` suffix sets reasoning level. |
+| `claude` | `claude --model <name> --effort <level> --permission-mode auto "<prompt>"` | Use `--dangerously-skip-permissions --permission-mode bypassPermissions` for a Claude Coordinator or zero-prompt yolo. |
+| `pi` | `pi [--approve] --model "<provider/id>:<thinking>" "<prompt>"` | Optional `:<thinking>` suffix sets reasoning level; `--approve` in trusted worktrees. |
 
 ### Local state files (`.rex/`)
 
