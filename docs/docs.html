@@ -163,7 +163,7 @@ npx skills add bitbonsai/b-rex</code></pre>
       <p>To keep worker updates from interrupting you mid-sentence, ask the Lead to run with a <strong>hidden Coordinator</strong>. The Lead stays zoomed in the visible <code>🦖 &lt;session&gt; Lead</code> tab for planning and conversation, while a hidden split pane runs <code>watch.lua</code> and dispatches, reviews, and merges workers in the background. Unzoom anytime to inspect blockers.</p>
 
       <h3>One tab per task, split panes for reviews</h3>
-      <p>Each task gets its own Worktrunk worktree (<code>wt switch --create --no-cd --yes &lt;branch&gt;</code>) and one Rex tab named <code>↪&#xFE0E; tNNN</code>. When an author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:</p>
+      <p>Each ready task gets its own Worktrunk worktree (<code>wt switch --create --no-cd --yes &lt;branch&gt;</code>) and one Rex tab named <code>↪&#xFE0E; tNNN</code>. Approved tasks queued behind an earlier wave (<code>after tMMM</code>) get a lightweight <code>⏳ tNNN</code> placeholder tab showing their goal, brief, and blocker (<code>watch.lua</code> ignores <code>⏳</code> tabs); the placeholder closes when its <code>↪&#xFE0E; tNNN</code> worker launches. When an author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:</p>
       <pre><code>rex split -s "$REX_BLOCK" -b &lt;author_block&gt; --split=right --label "tNNN reviewer" \
   -c &lt;worktree&gt; --interactive --keep-open --focus=false --json -- &lt;reviewer_cmd&gt;</code></pre>
       <ul>

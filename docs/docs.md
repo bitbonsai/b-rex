@@ -52,7 +52,7 @@ To keep worker updates from ever interrupting you mid-sentence, ask the Lead to 
 
 ### One tab per task, split panes for reviews
 
-Each task gets its own Worktrunk worktree (`wt switch --create --no-cd --yes <branch>`) and one Rex tab named `↪ tNNN`. When the author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:
+Each ready task gets its own Worktrunk worktree (`wt switch --create --no-cd --yes <branch>`) and one Rex tab named `↪ tNNN`. Approved tasks queued behind an earlier wave (`after tMMM`) get a lightweight `⏳ tNNN` placeholder tab showing their goal, brief, and blocker (`watch.lua` ignores `⏳` tabs); the placeholder closes when its `↪ tNNN` worker launches. When the author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:
 
 ```sh
 rex split -s "$REX_BLOCK" -b <author_block> --split=right --label "tNNN reviewer" \

@@ -44,7 +44,8 @@ Only when the user asks for a background Lead or hidden Coordinator:
 - Put `**Reply \`go\` to start, or tell me what to edit.**` as the very last line of your proposal. Wait for approval.
 
 ## 2. Run interactive child tabs
-- Create each task's worktree with `wt switch --create --no-cd --yes <branch>` (never `git worktree add`), then open one interactive Rex tab (`rex window new -s "$REX_BLOCK" "↪ tNNN <short task name>" -c <worktree> --interactive --keep-open --focus=false --json`). Keep the leading `↪` on worker tab names.
+- Create each ready task's worktree with `wt switch --create --no-cd --yes <branch>` (never `git worktree add`), then open one interactive Rex tab (`rex window new -s "$REX_BLOCK" "↪ tNNN <short task name>" -c <worktree> --interactive --keep-open --focus=false --json`). Keep the leading `↪` on worker tab names.
+- For approved tasks queued `after tMMM`, open a placeholder tab (`rex window new -s "$REX_BLOCK" "⏳ tNNN <short task name>" --keep-open --focus=false --json -- printf 'tNNN: <goal>\nBrief: .rex/briefs/tNNN.md | waiting on tMMM (<conflict>)\n'`), log it as `queued` in `.rex/TABS.md`, and close it (`rex window close`) when launching its `↪ tNNN` worker tab (`watch.lua` ignores `⏳` tabs).
 - Harness launch flags (add optional session-only trust flags **only** in B-Rex worktrees from a revision the user explicitly trusts; recheck before each launch and omit if project-local executable config/resources differ or you're unsure; never change global trust settings):
   - `agy`: `agy --model "<name>" [--mode plan] --dangerously-skip-permissions [--settings '{"trustedWorkspaces":["<absolute-worktree-path>"]}'] -i "<prompt>"` (`--model` + `-i`, not `-m` / positional; JSON-encode the exact worktree path, never its parent; `--mode plan` for read-only reviewers)
   - `codex`: `codex --yolo -m <model> "<prompt>"`

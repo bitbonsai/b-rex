@@ -35,7 +35,7 @@ start b-rex
 <p align="center"><img src="docs/sidebar-mock.svg" width="360" height="288" alt="Rex sidebar showing B-Rex Lead on top with nested child tabs"></p>
 
 1. **Plan with the Lead.** Describe what you want built. The Lead pins itself to the top of your Rex session, inspects your repo, breaks the work into tasks, and waits for your go-ahead.
-2. **Run in parallel.** It opens a Git worktree and an interactive child tab (`↪ t001`, `↪ t002`) for as many ready tasks as can run at once.
+2. **Run in parallel.** It opens a Git worktree and an interactive child tab (`↪ t001`, `↪ t002`) for every ready task, plus lightweight `⏳ tNNN` placeholder tabs for queued tasks so you can see what's waiting.
 3. **Review side by side.** When an author finishes, a Lua watcher wakes the Lead to split a review pane right next to it with another model and send real bugs back to the open author pane.
 4. **Verify and merge.** Once approved, the Lead merges the change, runs your tests, closes the task tab (both panes at once), and starts the next ready tasks.
 5. **Talk to any pane anytime.** Every pane is a normal `pi`, `agy`, `claude`, or `codex` session. Steer through the Lead, jump into any pane, or swipe between author and reviewer on iPhone.
