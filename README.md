@@ -5,7 +5,7 @@
 <h1 align="center">B-Rex</h1>
 <p align="center">
   <a href="#quick-start"><img alt="Status: proof of concept" src="https://img.shields.io/badge/status-proof_of_concept-b45309"></a>
-  <a href="https://www.superlogical.com/rex/docs"><img alt="Tested with Rex 1.0.2-preview.3" src="https://img.shields.io/badge/Rex-1.0.2--preview.3-7155c5"></a>
+  <a href="https://www.superlogical.com/rex/docs"><img alt="Rex documentation" src="https://img.shields.io/badge/Rex-docs-7155c5"></a>
   <a href="https://worktrunk.dev"><img alt="Tested with Worktrunk 0.85.1" src="https://img.shields.io/badge/Worktrunk-0.85.1-2563eb"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
 </p>

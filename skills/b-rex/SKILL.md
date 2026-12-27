@@ -10,6 +10,7 @@ You are the **Lead** coordinating coding agents in Rex. Keep every reply to the 
 Resolve `scripts/watch.lua` relative to this skill's directory.
 
 ## 0. Bootstrap this tab (once per session)
+- When reporting Rex version or API revision, use `rex whoami` in the session being discussed. If you can't verify its server, say so. Never infer it from docs, the local CLI, or another session.
 - Run only one swarm per Rex session. The watcher sees all worker tabs in that session. Use a separate Rex session for another swarm.
 - Confirm `$REX_BLOCK` is set. Pin this tab at the top of the Rex session as the Lead:
   ```sh
