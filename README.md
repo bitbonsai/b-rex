@@ -1,12 +1,10 @@
-<p align="center">
-  Built for <a href="https://www.superlogical.com/rex"><img src="assets/rex.png" alt="Rex" width="24" height="24" align="absmiddle"></a>
-</p>
 <p align="center"><img src="docs/rexswarm-logo.svg" width="200" height="200" alt="B-Rex mascot"></p>
 <h1 align="center">B-Rex</h1>
 <p align="center">
-  <a href="#quick-start"><img alt="Status: proof of concept" src="https://img.shields.io/badge/status-proof_of_concept-b45309"></a>
-  <a href="https://www.superlogical.com/rex/docs"><img alt="Rex documentation" src="https://img.shields.io/badge/Rex-docs-7155c5"></a>
-  <a href="https://worktrunk.dev"><img alt="Tested with Worktrunk 0.85.1" src="https://img.shields.io/badge/Worktrunk-0.85.1-2563eb"></a>
+  <a href="https://www.superlogical.com/rex"><img alt="Built for Rex" src="assets/rex-badge.png" width="72" height="20"></a>
+  <a href="https://www.npmjs.com/package/@bitbonsai/b-rex"><img alt="Latest npm version" src="https://img.shields.io/npm/v/@bitbonsai/b-rex?logo=npm&amp;logoColor=white&amp;color=cb3837"></a>
+  <a href="https://b-rex.fyi/docs.html"><img alt="B-Rex documentation" src="https://img.shields.io/badge/docs-b--rex.fyi-7155c5"></a>
+  <a href="https://b-rex.fyi/docs.md"><img alt="Version control: Git or jj" src="https://img.shields.io/badge/VCS-Git%20%7C%20jj-2563eb"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
 </p>
 
