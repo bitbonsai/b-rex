@@ -421,7 +421,7 @@
   <main class="content">
     <section class="block" id="start">
       <h2>Quick start</h2>
-      <p class="sub">Install <a href="https://www.superlogical.com/rex/docs/installation">Rex</a>, <a href="https://worktrunk.dev">Worktrunk</a> (<code>wt</code>), Git, and Pi, <code>agy</code>, Claude Code, or Codex. Add the skill once, then tell your agent <code>start b-rex</code> inside any Rex tab at your repo root:</p>
+      <p class="sub">Install <a href="https://www.superlogical.com/rex/docs/installation">Rex</a>, one agent CLI (Pi, <code>agy</code>, Claude Code, or Codex), and either Git + <a href="https://worktrunk.dev">Worktrunk</a> or Jujutsu (<code>jj</code> 0.48+). Add the skill once, then tell your agent <code>start b-rex</code> inside any Rex tab at your repo root:</p>
       <div class="term">
         <div class="term-bar">
           <div class="dots"><span></span><span></span><span></span></div>
@@ -437,8 +437,8 @@
       <h2>How it works</h2>
       <div class="workflow">
         <ol class="steps">
-          <li><div><strong>Plan with the Lead.</strong> Describe what you want built. The Lead inspects your repo, breaks the work into tasks, and waits for your go-ahead.</div></li>
-          <li><div><strong>Run in parallel.</strong> It opens a Git worktree and an interactive child tab (<code>↪&#xFE0E; t001</code>, <code>↪&#xFE0E; t002</code>) for every ready task, plus lightweight <code>⏳ tNNN</code> placeholder tabs for queued tasks so you can see what's waiting.</div></li>
+          <li><div><strong>Plan with the Lead.</strong> Describe what you want built. The Lead inspects your repo, proposes jj when it finds <code>.jj</code> or Git + Worktrunk for Git-only repos, breaks the work into tasks, and waits for your go-ahead.</div></li>
+          <li><div><strong>Run in parallel.</strong> It opens a Git worktree or jj workspace and an interactive child tab (<code>↪&#xFE0E; t001</code>, <code>↪&#xFE0E; t002</code>) for every ready task, plus lightweight <code>⏳ tNNN</code> placeholder tabs for queued tasks so you can see what's waiting.</div></li>
           <li><div><strong>Review side by side.</strong> When an author finishes, a Lua watcher wakes the Lead to split a review pane right next to it with another model and send real bugs back to the open author pane.</div></li>
           <li><div><strong>Verify and merge.</strong> Once approved, the Lead merges the change, runs your tests, closes the task tab (both panes at once), and starts the next ready tasks.</div></li>
           <li><div><strong>Talk to any pane anytime.</strong> Every pane is a normal <code>pi</code>, <code>agy</code>, <code>claude</code>, or <code>codex</code> session. Steer through the Lead, jump into any pane, or swipe between author and reviewer on iPhone.</div></li>

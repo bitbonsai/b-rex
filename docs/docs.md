@@ -7,8 +7,7 @@ B-Rex is a free, MIT-licensed Agent Skill for coordinating parallel coding agent
 ### Prerequisites
 
 - [Rex](https://www.superlogical.com/rex/docs/installation) (local server + `rex` CLI)
-- [Worktrunk](https://worktrunk.dev) (`wt`)
-- Git
+- Git + [Worktrunk](https://worktrunk.dev) (`wt`) or [Jujutsu](https://jj-vcs.dev/) (`jj` 0.48+)
 - One or more agent CLIs: Pi, `agy`, Claude Code (`claude`), or Codex (`codex`)
 
 ### Install the skill
@@ -24,6 +23,12 @@ npx skills add bitbonsai/b-rex
 ```
 
 Both copy `skills/b-rex/` into `~/.agents/skills/b-rex`.
+
+### Choose a workflow
+
+The initial plan proposes jj for `.jj` and Git + Worktrunk for Git-only repos. If both exist, you can request Git before `go`. The Coordinator and subsequent handovers keep that choice. B-Rex never initializes or converts a repository.
+
+For jj, configure `user.name` and `user.email`, ignore `.rex/` and start with an empty, undescribed change on one conflict-free parent. Each author edits one change in a separate workspace. B-Rex rebases tasks that fall behind onto the latest integrated change, checks for conflicts and reviews again before advancing the Lead workspace. It leaves bookmarks untouched and reports the final tip. Workspace removal deletes ignored files too, so keep valuables outside task directories.
 
 ### Start a Lead tab
 
@@ -52,7 +57,7 @@ To keep worker updates from ever interrupting you mid-sentence, ask the Lead to 
 
 ### One tab per task, split panes for reviews
 
-Each ready task gets its own Worktrunk worktree (`wt switch --create --no-cd --yes <branch>`) and one Rex tab named `↪ tNNN`. Approved tasks queued behind an earlier wave (`after tMMM`) get a lightweight `⏳ tNNN` placeholder tab showing their goal, brief, and blocker (`watch.lua` ignores `⏳` tabs); the placeholder closes when its `↪ tNNN` worker launches. When the author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:
+Each ready task gets a jj workspace (`jj workspace add --name tNNN -r @- <path>`) or Worktrunk worktree (`wt switch --create --no-cd --yes <branch>`) and one Rex tab named `↪ tNNN`. Approved tasks queued behind an earlier wave (`after tMMM`) get a lightweight `⏳ tNNN` placeholder tab showing their goal, brief, and blocker (`watch.lua` ignores `⏳` tabs); the placeholder closes when its `↪ tNNN` worker launches. When the author finishes, the Lead opens a read-only reviewer in a right split pane inside the same window:
 
 ```sh
 rex split -s "$REX_BLOCK" -b <author_block> --split=right --label "tNNN reviewer" \
@@ -75,6 +80,7 @@ Reviewers are instructed to separate real bugs (correctness, data loss, security
 ### Skill layout and source files
 
 - [`skills/b-rex/SKILL.md`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/SKILL.md): Lead workflow rules, bootstrap, nit-filtering, and 50% handover.
+- [`skills/b-rex/jj.md`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/jj.md): Jujutsu workflow and safety checks.
 - [`skills/b-rex/scripts/watch.lua`](https://github.com/bitbonsai/b-rex/blob/main/skills/b-rex/scripts/watch.lua): Session-wide Rex Lua watcher (no subprocesses).
 
 ### `watch.lua` internals
@@ -82,9 +88,9 @@ Reviewers are instructed to separate real bugs (correctness, data loss, security
 `watch.lua` uses only native Rex Lua APIs (zero `rex.exec` subprocess calls):
 
 - **Events subscribed:** `terminal.program_status_changed`, `terminal.child_exited`, `block_closed`.
-- **Tab filtering:** calls `rex.session.view{}` to resolve each `block_id` to its window label and pane label (e.g. `↪ t001 (t001 reviewer)`). Ignores unrelated tabs whose window label does not start with `↪ tNNN`, `↳ tNNN`, or `tNNN`.
+- **Tab filtering:** calls `rex.session.view{}` to resolve each `block_id` to its window label and pane label (e.g. `↪ t001 (t001 reviewer)`). Ignores unrelated tabs whose window label does not start with `↪`, `↳`, or `t` followed by digits.
 - **5-second `blocked` debounce:** uses `rex.after(5, fn)` when a worker emits `blocked`. If you approve a quick prompt within 5 seconds, the timer cancels and the Lead is never interrupted. If it stays blocked, the Lead is notified, and a `resumed` event fires once the tab returns to `working`.
-- **Deduplication & queuing:** The watcher ignores consecutive repeats of the same status from a pane. While the Lead is `working`, it queues notifications. When the turn ends, it uses `block.event` to paste the queued messages into the Lead pane and press Enter.
+- **Deduplication & queuing:** The watcher ignores consecutive repeats of the same status from a pane. It queues notifications while the Lead (or hidden Coordinator) is `working` or `blocked`, then pastes them into that pane and presses Enter.
 - **Auto-exit:** closing the Lead tab triggers `rex.stop(0)`, so no background watcher process is left behind.
 
 ### Status reporting (OSC 7501)
@@ -92,6 +98,8 @@ Reviewers are instructed to separate real bugs (correctness, data loss, security
 Rex's [Program Status Protocol (OSC 7501)](https://www.superlogical.com/rex/docs/build/program-status) drives both `watch.lua` and Rex's native UI (top-right blue dot when `done`, top-right red dot when `blocked`, three dots while `working`, plus macOS and iOS notifications). Pi (1.1.0+), `agy`, Claude Code, and Codex all report OSC 7501 natively.
 
 ### Harness launch flags
+
+Before each launch, use Pi `--approve` or agy `trustedWorkspaces` only for a task directory based on a revision you explicitly trust. Omit these flags if executable configuration or resources differ or you are unsure. Never trust a parent directory or change global settings.
 
 | Harness | Interactive launch command | Notes |
 | --- | --- | --- |
@@ -107,8 +115,8 @@ Add `.rex/` to your project's `.gitignore`.
 | File | Purpose |
 | --- | --- |
 | `.rex/watch.log` | Timestamp-free event log written by `watch.lua`. |
-| `.rex/TABS.md` | Markdown table (`task | role | harness | model | worktree | block_id | session_id | state`) updated on every launch and close so any session can be resumed after a Rex restart or later PR feedback. |
-| `.rex/HANDOVER.md` | Written by the Lead when its context approaches 50%, before spawning a fresh Lead tab and closing itself. |
+| `.rex/TABS.md` | Markdown table (`task \| role \| harness \| model \| worktree \| block_id \| session_id \| state`) updated on every launch and close so any session can be resumed after a Rex restart or later PR feedback. |
+| `.rex/HANDOVER.md` | Records the workflow and state before handover (default 50% context). Hidden mode replaces only the Coordinator pane. |
 
 ### Environment variables
 

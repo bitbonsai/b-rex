@@ -14,7 +14,7 @@ A free, MIT-licensed Agent Skill for running a swarm of coding agents in [Superl
 
 ## Quick start
 
-Requires [Rex](https://www.superlogical.com/rex/docs/installation), [Worktrunk](https://worktrunk.dev) (`wt`), Git, and Pi, `agy`, Claude Code, or Codex.
+Requires [Rex](https://www.superlogical.com/rex/docs/installation), one agent CLI (Pi, `agy`, Claude Code, or Codex), and either Git + [Worktrunk](https://worktrunk.dev) or [Jujutsu](https://jj-vcs.dev/) (`jj` 0.48+).
 
 ```sh
 npx @bitbonsai/b-rex
@@ -30,12 +30,14 @@ Then open any Rex tab at your project root and tell your agent:
 start b-rex
 ```
 
+The initial plan proposes jj if `.jj` exists, otherwise Git + Worktrunk for `.git`. If both exist, you can choose Git before replying `go`. B-Rex never converts your repo. For jj, ignore `.rex/` and start with an empty, undescribed change above the intended base. B-Rex leaves bookmarks alone.
+
 ## How it works
 
 <p align="center"><img src="docs/sidebar-mock.svg" width="360" height="288" alt="Rex sidebar showing B-Rex Lead on top with nested child tabs"></p>
 
 1. **Plan with the Lead.** Describe what you want built. The Lead pins itself to the top of your Rex session, inspects your repo, breaks the work into tasks, and waits for your go-ahead.
-2. **Run in parallel.** It opens a Git worktree and an interactive child tab (`↪ t001`, `↪ t002`) for every ready task, plus lightweight `⏳ tNNN` placeholder tabs for queued tasks so you can see what's waiting.
+2. **Run in parallel.** It opens a Git worktree or jj workspace and an interactive child tab (`↪ t001`, `↪ t002`) for every ready task, plus lightweight `⏳ tNNN` placeholder tabs for queued tasks so you can see what's waiting.
 3. **Review side by side.** When an author finishes, a Lua watcher wakes the Lead to split a review pane right next to it with another model and send real bugs back to the open author pane.
 4. **Verify and merge.** Once approved, the Lead merges the change, runs your tests, closes the task tab (both panes at once), and starts the next ready tasks.
 5. **Talk to any pane anytime.** Every pane is a normal `pi`, `agy`, `claude`, or `codex` session. Steer through the Lead, jump into any pane, or swipe between author and reviewer on iPhone.
@@ -45,6 +47,7 @@ start b-rex
 ```text
 skills/b-rex/
   SKILL.md                  # Lead workflow, nit-filtering, .rex/TABS.md, 50% handover
+  jj.md                     # Optional Jujutsu workflow
   scripts/
     watch.lua               # Session-wide Rex OSC 7501 watcher (exits with Lead tab)
 ```

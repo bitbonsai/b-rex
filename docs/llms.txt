@@ -8,9 +8,14 @@
 - [Landing page](https://b-rex.fyi/): Overview and quick start.
 - [Blog post](https://mauriciowolff.com/blog/rex2/): Background on how the workflow evolved from porting myArc to iPadOS.
 
+## Version control
+
+Use Git + Worktrunk or Jujutsu (jj 0.48+). The initial plan prefers jj when `.jj` exists. With both `.jj` and `.git`, you can choose Git before `go`. No automatic conversion.
+
 ## Source files
 
 - [SKILL.md](https://raw.githubusercontent.com/bitbonsai/b-rex/main/skills/b-rex/SKILL.md): Lead agent rules, tab bootstrap, split-pane reviews, nit-filtering, session tracking, and 50% context handover.
+- [jj.md](https://raw.githubusercontent.com/bitbonsai/b-rex/main/skills/b-rex/jj.md): Workspace isolation, integration, conflict checks and cleanup without moving bookmarks.
 - [scripts/watch.lua](https://raw.githubusercontent.com/bitbonsai/b-rex/main/skills/b-rex/scripts/watch.lua): Pure native Rex Lua session watcher (0 subprocesses).
 
 ## Install
