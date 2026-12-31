@@ -3,8 +3,9 @@
 <p align="center">
   <a href="https://www.superlogical.com/rex"><img alt="Built for Rex" src="assets/rex-badge.png" width="72" height="20"></a>
   <a href="https://www.npmjs.com/package/@bitbonsai/b-rex"><img alt="Latest npm version" src="https://img.shields.io/npm/v/@bitbonsai/b-rex?logo=npm&amp;logoColor=white&amp;color=cb3837"></a>
-  <a href="https://b-rex.fyi/docs.html"><img alt="B-Rex documentation" src="https://img.shields.io/badge/docs-b--rex.fyi-7155c5"></a>
-  <a href="https://b-rex.fyi/docs.md"><img alt="Version control: Git or jj" src="https://img.shields.io/badge/VCS-Git%20%7C%20jj-2563eb"></a>
+  <a href="https://b-rex.fyi/docs.html"><img alt="B-Rex documentation" src="https://img.shields.io/badge/docs-b--rex.fyi-fcc904"></a>
+  <a href="https://jj-vcs.dev/"><img alt="Jujutsu (jj)" src="assets/jj-badge.png" width="44" height="20"></a>
+  <a href="https://git-scm.com/"><img alt="Git" src="https://img.shields.io/badge/-Git-2563eb?logo=git&amp;logoColor=f05032&amp;labelColor=555"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-16a34a"></a>
 </p>
 
